@@ -3,14 +3,46 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-DEFAULT_MODEL = BASE / "Qwen3-1.7B-Q4_K_M.gguf"
+DEFAULT_MODEL = BASE / "models" / "Qwen3-8B-Q4_K_M.gguf"
+LOCAL_LLAMA = BASE / "tools" / "llama.cpp" / "llama-cli.exe"
 MODEL = Path(os.environ.get("LLM_MODEL", str(DEFAULT_MODEL))).expanduser().resolve()
+
+
+def _env_int(name, default, minimum=0):
+    """Lê inteiros de configuração e rejeita valores inválidos cedo."""
+    raw = os.environ.get(name, str(default))
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise ValueError(f"{name} deve ser um número inteiro; recebido: {raw!r}") from exc
+    if value < minimum:
+        raise ValueError(f"{name} deve ser maior ou igual a {minimum}; recebido: {value}")
+    return value
+
+
+# O padrão de 24 camadas foi escolhido para a RTX 3050 6 GB desta instalação.
+# Ele deixa folga para o Windows, o KV cache e os buffers de computação.
+GPU_LAYERS = _env_int("LLM_GPU_LAYERS", 24)
+CPU_THREADS = _env_int("LLM_CPU_THREADS", 6, minimum=1)
+
+
+def configure_utf8_console():
+    """Evita falhas ao imprimir respostas Unicode em consoles Windows legados."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
+
+# Todos os scripts com LLM importam este módulo, portanto a configuração vale
+# também para o chat e para os benchmarks integrados.
+configure_utf8_console()
 
 
 def find_llama():
@@ -20,6 +52,10 @@ def find_llama():
         if p.exists():
             return str(p)
         raise FileNotFoundError(f"LLAMA_CLI não existe: {p}")
+
+    # A instalação autocontida do projeto tem prioridade sobre instalações globais.
+    if LOCAL_LLAMA.exists():
+        return str(LOCAL_LLAMA)
 
     p = shutil.which("llama-cli") or shutil.which("llama-cli.exe")
     if p:
@@ -35,6 +71,30 @@ def find_llama():
 
 
 LLAMA = find_llama()
+
+
+def extract_generated_answer(raw_output, response_marker):
+    """Extrai somente a geração posterior a um marcador no fim do prompt.
+
+    O `llama-cli` pode ecoar prompts longos de forma truncada. Separar pelo
+    marcador evita que valores presentes no contexto sejam contados como se
+    tivessem sido realmente gerados pelo modelo.
+    """
+    output = (raw_output or "").replace("\r", "")
+    marker_position = output.find(response_marker)
+    if marker_position >= 0:
+        answer = output[marker_position + len(response_marker) :]
+    elif "... (truncated)\n" in output:
+        # Versões recentes do llama-cli abreviam o eco de prompts com mais de
+        # ~500 caracteres e omitem o marcador final. A geração começa logo após
+        # o aviso literal de truncamento.
+        answer = output.rsplit("... (truncated)\n", 1)[1]
+    else:
+        return ""
+    answer = re.sub(r"\n\[ Prompt:.*?\]\s*$", "", answer, flags=re.S)
+    if "Exiting..." in answer:
+        answer = answer.split("Exiting...", 1)[0]
+    return answer.strip()
 
 
 def gpu_sample():
@@ -60,10 +120,10 @@ def gpu_sample():
         return None
 
 
-def run(prompt, n_predict=220, ctx=4096, seed=1234):
+def run(prompt, n_predict=220, ctx=4096, seed=1234, temperature=0.65):
     if not MODEL.exists():
         raise FileNotFoundError(
-            f"Modelo não encontrado: {MODEL}. Coloque Qwen3-1.7B-Q4_K_M.gguf na raiz "
+            f"Modelo não encontrado: {MODEL}. Coloque Qwen3-8B-Q4_K_M.gguf em models/ "
             "do projeto ou defina LLM_MODEL apontando para o arquivo GGUF."
         )
 
@@ -82,7 +142,9 @@ def run(prompt, n_predict=220, ctx=4096, seed=1234):
         "-m",
         str(MODEL),
         "-ngl",
-        "99",
+        str(GPU_LAYERS),
+        "-t",
+        str(CPU_THREADS),
         "-c",
         str(ctx),
         "-n",
@@ -90,11 +152,12 @@ def run(prompt, n_predict=220, ctx=4096, seed=1234):
         "--seed",
         str(seed),
         "--temp",
-        "0.65",
+        str(temperature),
         "--top-p",
         "0.9",
         "--single-turn",
         "--no-display-prompt",
+        "--simple-io",
         "--color",
         "off",
     ]
@@ -162,6 +225,9 @@ def run(prompt, n_predict=220, ctx=4096, seed=1234):
 
     return {
         "returncode": process.returncode,
+        "model": MODEL.name,
+        "gpu_layers": GPU_LAYERS,
+        "cpu_threads": CPU_THREADS,
         "elapsed_s": round(elapsed, 3),
         "generation_tps": generation_tps,
         "prompt_tps": prompt_tps,
@@ -184,7 +250,8 @@ if __name__ == "__main__":
         "lubrificação, limpeza, verificação elétrica, registro de ocorrências e benefícios. "
         "Termine o texto completamente."
     )
-    result = run(prompt, 260)
+    # O 8B precisa de uma margem maior para concluir as 180–220 palavras.
+    result = run(prompt, 420)
     out_dir = BASE / "results"
     out_dir.mkdir(exist_ok=True)
     (out_dir / "benchmark_baseline_latest.json").write_text(

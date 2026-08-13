@@ -3,17 +3,20 @@
 ## Requisitos
 
 - Python 3.10 ou superior;
-- `pip install -r requirements.txt`;
-- `llama.cpp` com `llama-cli` disponível;
-- modelo GGUF compatível para os testes que usam LLM.
+- ambiente `.venv` criado e dependências de `requirements.txt` instaladas;
+- `llama.cpp` em `tools\llama.cpp` ou `llama-cli` disponível globalmente;
+- Qwen3 8B Q4_K_M em `models\` ou outro modelo definido em `LLM_MODEL`.
 
 O projeto foi desenvolvido no Windows, mas os módulos de memória usam apenas Python padrão, exceto `psutil` nos benchmarks de RAM.
 
 ## Configuração do llama.cpp
 
-Opção 1: coloque `llama-cli` no `PATH`.
+Opção 1: use a instalação autocontida em
+`tools\llama.cpp\llama-cli.exe` (prioridade padrão).
 
-Opção 2: defina a variável de ambiente:
+Opção 2: coloque `llama-cli` no `PATH`.
+
+Opção 3: defina a variável de ambiente:
 
 ```text
 LLAMA_CLI=C:\caminho\para\llama-cli.exe
@@ -23,10 +26,10 @@ LLAMA_CLI=C:\caminho\para\llama-cli.exe
 
 O modelo não é versionado no Git.
 
-Coloque o arquivo na raiz como:
+Coloque o arquivo oficial na pasta `models` como:
 
 ```text
-Qwen3-1.7B-Q4_K_M.gguf
+models\Qwen3-8B-Q4_K_M.gguf
 ```
 
 ou defina:
@@ -35,10 +38,13 @@ ou defina:
 LLM_MODEL=C:\caminho\para\modelo.gguf
 ```
 
+O padrão local descarrega 24 camadas na RTX 3050 6 GB e usa 6 threads de CPU.
+Esses valores podem ser alterados com `LLM_GPU_LAYERS` e `LLM_CPU_THREADS`.
+
 ## Teste de geração do LLM
 
-```bash
-python benchmark_llm.py
+```powershell
+.\.venv\Scripts\python.exe benchmark_llm.py
 ```
 
 O script coleta métricas de GPU via `nvidia-smi` quando disponível.
@@ -111,16 +117,29 @@ Esse benchmark gera localmente os 100 mil registros sintéticos e um docstore bi
 
 ## Teste final com o Qwen
 
-```bash
-python teste_final_ultracompact_llm.py
+```powershell
+.\.venv\Scripts\python.exe teste_final_ultracompact_llm.py
 ```
 
 Ele constrói a memória de 100 mil registros e consulta três posições diferentes usando o LLM.
 
+## Comparativo pesado — original vs V3 Fast
+
+```powershell
+.\.venv\Scripts\python.exe benchmark_original_vs_v3fast_qwen3_8b.py
+```
+
+O teste executa 180 memórias dentro da janela, 320 memórias sob pressão do
+contexto e uma validação de recuperação/LLM em 100 mil memórias. A execução
+leva vários minutos porque o modo original recarrega e reprocessa todo o
+histórico para cada pergunta. Resultados detalhados são gravados em
+`results/benchmark_original_vs_v3fast_qwen3_8b_latest.json` e
+`docs/RELATORIO_QWEN3_8B_ORIGINAL_VS_V3_FAST.md`.
+
 ## Chat interativo
 
-```bash
-python chat_memoria_dimensional.py
+```powershell
+.\.venv\Scripts\python.exe chat_memoria_dimensional.py
 ```
 
 A memória persistente fica em `memoria_chat_dimensional.json`. O índice binário correspondente é reconstruído localmente e não é versionado.

@@ -1,0 +1,1049 @@
+{
+  "metadata": {
+    "author": "Paulo Augusto",
+    "year": 2026,
+    "model": "Qwen3-8B-Q4_K_M.gguf",
+    "llama_cli": "C:\\Users\\USER\\Downloads\\CODIGOS\\TESTE\\tools\\llama.cpp\\llama-cli.exe",
+    "gpu_layers": 24,
+    "cpu_threads": 6,
+    "original_context": 16384,
+    "v3_context": 4096,
+    "fields_per_question": 5
+  },
+  "comparisons": [
+    {
+      "name": "within_context_180",
+      "record_count": 180,
+      "target_indices": [
+        1,
+        37,
+        73,
+        109,
+        145,
+        180
+      ],
+      "full_history_chars": 38151,
+      "full_history_bytes": 39411,
+      "v3_dimensions": 930,
+      "v3_directed_edges": 1831,
+      "v3_fit_s": 0.0287,
+      "v3_rss_delta_mb": 0.988,
+      "summary": {
+        "original": {
+          "cases": 6,
+          "successful_processes": 6,
+          "all_correct_cases": 0,
+          "field_accuracy_pct": 80.0,
+          "avg_prompt_chars": 38516,
+          "avg_prompt_tokens": 14518,
+          "avg_retrieval_ms": 0.0,
+          "avg_elapsed_s": 35.012,
+          "avg_prompt_tps": 625.6167,
+          "avg_generation_tps": 4.1667,
+          "avg_vram_peak_mb": 5817.0,
+          "max_vram_peak_mb": 5961.0
+        },
+        "v3_fast": {
+          "cases": 6,
+          "successful_processes": 6,
+          "all_correct_cases": 6,
+          "field_accuracy_pct": 100.0,
+          "avg_prompt_chars": 592,
+          "avg_prompt_tokens": 208,
+          "avg_retrieval_ms": 0.2177,
+          "avg_elapsed_s": 5.846,
+          "avg_prompt_tps": 578.2333,
+          "avg_generation_tps": 14.95,
+          "avg_vram_peak_mb": 4709.0,
+          "max_vram_peak_mb": 4828.0
+        }
+      },
+      "results": [
+        {
+          "mode": "original",
+          "case": 1,
+          "record_id": "R000001",
+          "record_name": "NEBULA-000001",
+          "context_size": 16384,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 38516,
+          "prompt_bytes": 39787,
+          "prompt_tokens": 14518,
+          "retrieval_ms": 0.0,
+          "retrieval_top1_correct": null,
+          "retrieved_ids": [],
+          "elapsed_s": 33.36,
+          "generation_tps": 4.2,
+          "prompt_tps": 663.1,
+          "vram_peak_mb": 5758.0,
+          "gpu_util_peak_pct": 100.0,
+          "power_peak_w": 68.34,
+          "answer": "NEBULA-000001 | 117 | FluxPro-B13 | E101 | 37",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 4,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-212648",
+              "hours": "117",
+              "fluid": "FluxPro-B13",
+              "alarm": "E101",
+              "pressure": "37"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "v3_fast",
+          "case": 1,
+          "record_id": "R000001",
+          "record_name": "NEBULA-000001",
+          "context_size": 4096,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 592,
+          "prompt_bytes": 610,
+          "prompt_tokens": 208,
+          "retrieval_ms": 0.1855,
+          "retrieval_top1_correct": true,
+          "retrieved_ids": [
+            "R000001"
+          ],
+          "elapsed_s": 5.467,
+          "generation_tps": 16.2,
+          "prompt_tps": 621.4,
+          "vram_peak_mb": 4620.0,
+          "gpu_util_peak_pct": 33.0,
+          "power_peak_w": 49.1,
+          "answer": "ZX-212648 | 117 | FluxPro-B13 | E101 | 37",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-212648",
+              "hours": "117",
+              "fluid": "FluxPro-B13",
+              "alarm": "E101",
+              "pressure": "37"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "v3_fast",
+          "case": 2,
+          "record_id": "R000037",
+          "record_name": "NEBULA-000037",
+          "context_size": 4096,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 592,
+          "prompt_bytes": 610,
+          "prompt_tokens": 208,
+          "retrieval_ms": 0.2636,
+          "retrieval_top1_correct": true,
+          "retrieved_ids": [
+            "R000037"
+          ],
+          "elapsed_s": 5.517,
+          "generation_tps": 16.3,
+          "prompt_tps": 617.3,
+          "vram_peak_mb": 4620.0,
+          "gpu_util_peak_pct": 61.0,
+          "power_peak_w": 49.95,
+          "answer": "ZX-497732 | 186 | FluxPro-L93 | E137 | 37",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-497732",
+              "hours": "186",
+              "fluid": "FluxPro-L93",
+              "alarm": "E137",
+              "pressure": "37"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "original",
+          "case": 2,
+          "record_id": "R000037",
+          "record_name": "NEBULA-000037",
+          "context_size": 16384,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 38516,
+          "prompt_bytes": 39787,
+          "prompt_tokens": 14518,
+          "retrieval_ms": 0.0,
+          "retrieval_top1_correct": null,
+          "retrieved_ids": [],
+          "elapsed_s": 32.664,
+          "generation_tps": 4.6,
+          "prompt_tps": 661.9,
+          "vram_peak_mb": 5754.0,
+          "gpu_util_peak_pct": 100.0,
+          "power_peak_w": 67.94,
+          "answer": "NEBULA-000037 | 186 | FluxPro-L93 | E137 | 37",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 4,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-497732",
+              "hours": "186",
+              "fluid": "FluxPro-L93",
+              "alarm": "E137",
+              "pressure": "37"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "original",
+          "case": 3,
+          "record_id": "R000073",
+          "record_name": "NEBULA-000073",
+          "context_size": 16384,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 38516,
+          "prompt_bytes": 39787,
+          "prompt_tokens": 14518,
+          "retrieval_ms": 0.0,
+          "retrieval_top1_correct": null,
+          "retrieved_ids": [],
+          "elapsed_s": 37.024,
+          "generation_tps": 3.6,
+          "prompt_tps": 602.0,
+          "vram_peak_mb": 5961.0,
+          "gpu_util_peak_pct": 100.0,
+          "power_peak_w": 67.49,
+          "answer": "NEBULA-000073 | 255 | FluxPro-V76 | E173 | 37",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 4,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-782816",
+              "hours": "255",
+              "fluid": "FluxPro-V76",
+              "alarm": "E173",
+              "pressure": "37"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "v3_fast",
+          "case": 3,
+          "record_id": "R000073",
+          "record_name": "NEBULA-000073",
+          "context_size": 4096,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 592,
+          "prompt_bytes": 610,
+          "prompt_tokens": 208,
+          "retrieval_ms": 0.2525,
+          "retrieval_top1_correct": true,
+          "retrieved_ids": [
+            "R000073"
+          ],
+          "elapsed_s": 6.116,
+          "generation_tps": 13.6,
+          "prompt_tps": 543.8,
+          "vram_peak_mb": 4783.0,
+          "gpu_util_peak_pct": 91.0,
+          "power_peak_w": 49.36,
+          "answer": "ZX-782816 | 255 | FluxPro-V76 | E173 | 37",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-782816",
+              "hours": "255",
+              "fluid": "FluxPro-V76",
+              "alarm": "E173",
+              "pressure": "37"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "v3_fast",
+          "case": 4,
+          "record_id": "R000109",
+          "record_name": "NEBULA-000109",
+          "context_size": 4096,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 592,
+          "prompt_bytes": 610,
+          "prompt_tokens": 208,
+          "retrieval_ms": 0.1857,
+          "retrieval_top1_correct": true,
+          "retrieved_ids": [
+            "R000109"
+          ],
+          "elapsed_s": 6.347,
+          "generation_tps": 13.8,
+          "prompt_tps": 539.0,
+          "vram_peak_mb": 4828.0,
+          "gpu_util_peak_pct": 98.0,
+          "power_peak_w": 49.35,
+          "answer": "ZX-167900 | 324 | FluxPro-F59 | E209 | 37",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-167900",
+              "hours": "324",
+              "fluid": "FluxPro-F59",
+              "alarm": "E209",
+              "pressure": "37"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "original",
+          "case": 4,
+          "record_id": "R000109",
+          "record_name": "NEBULA-000109",
+          "context_size": 16384,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 38516,
+          "prompt_bytes": 39787,
+          "prompt_tokens": 14518,
+          "retrieval_ms": 0.0,
+          "retrieval_top1_correct": null,
+          "retrieved_ids": [],
+          "elapsed_s": 37.325,
+          "generation_tps": 3.8,
+          "prompt_tps": 585.7,
+          "vram_peak_mb": 5780.0,
+          "gpu_util_peak_pct": 100.0,
+          "power_peak_w": 67.0,
+          "answer": "NEBULA-000109 | 324 | FluxPro-F59 | E209 | 37",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 4,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-167900",
+              "hours": "324",
+              "fluid": "FluxPro-F59",
+              "alarm": "E209",
+              "pressure": "37"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "original",
+          "case": 5,
+          "record_id": "R000145",
+          "record_name": "NEBULA-000145",
+          "context_size": 16384,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 38516,
+          "prompt_bytes": 39787,
+          "prompt_tokens": 14518,
+          "retrieval_ms": 0.0,
+          "retrieval_top1_correct": null,
+          "retrieved_ids": [],
+          "elapsed_s": 36.55,
+          "generation_tps": 4.1,
+          "prompt_tps": 594.1,
+          "vram_peak_mb": 5908.0,
+          "gpu_util_peak_pct": 100.0,
+          "power_peak_w": 67.19,
+          "answer": "NEBULA-000145 | 393 | FluxPro-P42 | E245 | 37",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 4,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-452984",
+              "hours": "393",
+              "fluid": "FluxPro-P42",
+              "alarm": "E245",
+              "pressure": "37"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "v3_fast",
+          "case": 5,
+          "record_id": "R000145",
+          "record_name": "NEBULA-000145",
+          "context_size": 4096,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 592,
+          "prompt_bytes": 610,
+          "prompt_tokens": 208,
+          "retrieval_ms": 0.1854,
+          "retrieval_top1_correct": true,
+          "retrieved_ids": [
+            "R000145"
+          ],
+          "elapsed_s": 5.911,
+          "generation_tps": 15.0,
+          "prompt_tps": 570.9,
+          "vram_peak_mb": 4717.0,
+          "gpu_util_peak_pct": 71.0,
+          "power_peak_w": 50.84,
+          "answer": "ZX-452984 | 393 | FluxPro-P42 | E245 | 37",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-452984",
+              "hours": "393",
+              "fluid": "FluxPro-P42",
+              "alarm": "E245",
+              "pressure": "37"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "v3_fast",
+          "case": 6,
+          "record_id": "R000180",
+          "record_name": "NEBULA-000180",
+          "context_size": 4096,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 592,
+          "prompt_bytes": 610,
+          "prompt_tokens": 208,
+          "retrieval_ms": 0.2337,
+          "retrieval_top1_correct": true,
+          "retrieved_ids": [
+            "R000180"
+          ],
+          "elapsed_s": 5.718,
+          "generation_tps": 14.8,
+          "prompt_tps": 577.0,
+          "vram_peak_mb": 4686.0,
+          "gpu_util_peak_pct": 97.0,
+          "power_peak_w": 50.85,
+          "answer": "ZX-730149 | 425 | FluxPro-Y12 | E280 | 20",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-730149",
+              "hours": "425",
+              "fluid": "FluxPro-Y12",
+              "alarm": "E280",
+              "pressure": "20"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "original",
+          "case": 6,
+          "record_id": "R000180",
+          "record_name": "NEBULA-000180",
+          "context_size": 16384,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 38516,
+          "prompt_bytes": 39787,
+          "prompt_tokens": 14518,
+          "retrieval_ms": 0.0,
+          "retrieval_top1_correct": null,
+          "retrieved_ids": [],
+          "elapsed_s": 33.149,
+          "generation_tps": 4.7,
+          "prompt_tps": 646.9,
+          "vram_peak_mb": 5741.0,
+          "gpu_util_peak_pct": 100.0,
+          "power_peak_w": 68.02,
+          "answer": "NEBULA-000180 | 425 | FluxPro-Y12 | E280 | 20",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 4,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-730149",
+              "hours": "425",
+              "fluid": "FluxPro-Y12",
+              "alarm": "E280",
+              "pressure": "20"
+            }
+          },
+          "error_tail": ""
+        }
+      ]
+    },
+    {
+      "name": "context_pressure_320",
+      "record_count": 320,
+      "target_indices": [
+        1,
+        160,
+        320
+      ],
+      "full_history_chars": 67825,
+      "full_history_bytes": 70065,
+      "v3_dimensions": 1630,
+      "v3_directed_edges": 3231,
+      "v3_fit_s": 0.0368,
+      "v3_rss_delta_mb": 0.953,
+      "summary": {
+        "original": {
+          "cases": 3,
+          "successful_processes": 0,
+          "all_correct_cases": 0,
+          "field_accuracy_pct": 0.0,
+          "avg_prompt_chars": 68190,
+          "avg_prompt_tokens": 25712,
+          "avg_retrieval_ms": 0.0,
+          "avg_elapsed_s": 3.5033,
+          "avg_prompt_tps": 0.0,
+          "avg_generation_tps": 0.0,
+          "avg_vram_peak_mb": 5633.6667,
+          "max_vram_peak_mb": 5644.0
+        },
+        "v3_fast": {
+          "cases": 3,
+          "successful_processes": 3,
+          "all_correct_cases": 3,
+          "field_accuracy_pct": 100.0,
+          "avg_prompt_chars": 592,
+          "avg_prompt_tokens": 208,
+          "avg_retrieval_ms": 0.2469,
+          "avg_elapsed_s": 5.77,
+          "avg_prompt_tps": 594.6667,
+          "avg_generation_tps": 15.0,
+          "avg_vram_peak_mb": 4568.6667,
+          "max_vram_peak_mb": 4590.0
+        }
+      },
+      "results": [
+        {
+          "mode": "original",
+          "case": 1,
+          "record_id": "R000001",
+          "record_name": "NEBULA-000001",
+          "context_size": 16384,
+          "returncode": 0,
+          "inference_succeeded": false,
+          "prompt_chars": 68190,
+          "prompt_bytes": 70441,
+          "prompt_tokens": 25712,
+          "retrieval_ms": 0.0,
+          "retrieval_top1_correct": null,
+          "retrieved_ids": [],
+          "elapsed_s": 3.603,
+          "generation_tps": 0.0,
+          "prompt_tps": 0.0,
+          "vram_peak_mb": 5627.0,
+          "gpu_util_peak_pct": 26.0,
+          "power_peak_w": 30.82,
+          "answer": "Error: request (25720 tokens) exceeds the available context size (16384 tokens), try increasing it",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": false,
+              "fluid": false,
+              "alarm": false,
+              "pressure": false
+            },
+            "correct_fields": 0,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-212648",
+              "hours": "117",
+              "fluid": "FluxPro-B13",
+              "alarm": "E101",
+              "pressure": "37"
+            }
+          },
+          "error_tail": "0.02.996.091 E srv    send_error: task id = 0, error: request (25720 tokens) exceeds the available context size (16384 tokens), try increasing it\n"
+        },
+        {
+          "mode": "v3_fast",
+          "case": 1,
+          "record_id": "R000001",
+          "record_name": "NEBULA-000001",
+          "context_size": 4096,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 592,
+          "prompt_bytes": 610,
+          "prompt_tokens": 208,
+          "retrieval_ms": 0.2747,
+          "retrieval_top1_correct": true,
+          "retrieved_ids": [
+            "R000001"
+          ],
+          "elapsed_s": 5.693,
+          "generation_tps": 15.0,
+          "prompt_tps": 600.6,
+          "vram_peak_mb": 4533.0,
+          "gpu_util_peak_pct": 93.0,
+          "power_peak_w": 50.2,
+          "answer": "ZX-212648 | 117 | FluxPro-B13 | E101 | 37",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-212648",
+              "hours": "117",
+              "fluid": "FluxPro-B13",
+              "alarm": "E101",
+              "pressure": "37"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "v3_fast",
+          "case": 2,
+          "record_id": "R000160",
+          "record_name": "NEBULA-000160",
+          "context_size": 4096,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 592,
+          "prompt_bytes": 610,
+          "prompt_tokens": 208,
+          "retrieval_ms": 0.2069,
+          "retrieval_top1_correct": true,
+          "retrieved_ids": [
+            "R000160"
+          ],
+          "elapsed_s": 5.843,
+          "generation_tps": 15.4,
+          "prompt_tps": 606.7,
+          "vram_peak_mb": 4590.0,
+          "gpu_util_peak_pct": 88.0,
+          "power_peak_w": 49.99,
+          "answer": "ZX-571769 | 106 | FluxPro-E43 | E260 | 37",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-571769",
+              "hours": "106",
+              "fluid": "FluxPro-E43",
+              "alarm": "E260",
+              "pressure": "37"
+            }
+          },
+          "error_tail": ""
+        },
+        {
+          "mode": "original",
+          "case": 2,
+          "record_id": "R000160",
+          "record_name": "NEBULA-000160",
+          "context_size": 16384,
+          "returncode": 0,
+          "inference_succeeded": false,
+          "prompt_chars": 68190,
+          "prompt_bytes": 70441,
+          "prompt_tokens": 25712,
+          "retrieval_ms": 0.0,
+          "retrieval_top1_correct": null,
+          "retrieved_ids": [],
+          "elapsed_s": 3.452,
+          "generation_tps": 0.0,
+          "prompt_tps": 0.0,
+          "vram_peak_mb": 5630.0,
+          "gpu_util_peak_pct": 39.0,
+          "power_peak_w": 32.09,
+          "answer": "Error: request (25720 tokens) exceeds the available context size (16384 tokens), try increasing it",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": false,
+              "fluid": false,
+              "alarm": false,
+              "pressure": false
+            },
+            "correct_fields": 0,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-571769",
+              "hours": "106",
+              "fluid": "FluxPro-E43",
+              "alarm": "E260",
+              "pressure": "37"
+            }
+          },
+          "error_tail": "0.02.837.336 E srv    send_error: task id = 0, error: request (25720 tokens) exceeds the available context size (16384 tokens), try increasing it\n"
+        },
+        {
+          "mode": "original",
+          "case": 3,
+          "record_id": "R000320",
+          "record_name": "NEBULA-000320",
+          "context_size": 16384,
+          "returncode": 0,
+          "inference_succeeded": false,
+          "prompt_chars": 68190,
+          "prompt_bytes": 70441,
+          "prompt_tokens": 25712,
+          "retrieval_ms": 0.0,
+          "retrieval_top1_correct": null,
+          "retrieved_ids": [],
+          "elapsed_s": 3.455,
+          "generation_tps": 0.0,
+          "prompt_tps": 0.0,
+          "vram_peak_mb": 5644.0,
+          "gpu_util_peak_pct": 28.0,
+          "power_peak_w": 27.15,
+          "answer": "Error: request (25720 tokens) exceeds the available context size (16384 tokens), try increasing it",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": false,
+              "fluid": false,
+              "alarm": false,
+              "pressure": false
+            },
+            "correct_fields": 0,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-938809",
+              "hours": "132",
+              "fluid": "FluxPro-I86",
+              "alarm": "E420",
+              "pressure": "54"
+            }
+          },
+          "error_tail": "0.02.820.488 E srv    send_error: task id = 0, error: request (25720 tokens) exceeds the available context size (16384 tokens), try increasing it\n"
+        },
+        {
+          "mode": "v3_fast",
+          "case": 3,
+          "record_id": "R000320",
+          "record_name": "NEBULA-000320",
+          "context_size": 4096,
+          "returncode": 0,
+          "inference_succeeded": true,
+          "prompt_chars": 592,
+          "prompt_bytes": 610,
+          "prompt_tokens": 208,
+          "retrieval_ms": 0.259,
+          "retrieval_top1_correct": true,
+          "retrieved_ids": [
+            "R000320"
+          ],
+          "elapsed_s": 5.774,
+          "generation_tps": 14.6,
+          "prompt_tps": 576.7,
+          "vram_peak_mb": 4583.0,
+          "gpu_util_peak_pct": 94.0,
+          "power_peak_w": 51.09,
+          "answer": "ZX-938809 | 132 | FluxPro-I86 | E420 | 54",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-938809",
+              "hours": "132",
+              "fluid": "FluxPro-I86",
+              "alarm": "E420",
+              "pressure": "54"
+            }
+          },
+          "error_tail": ""
+        }
+      ]
+    }
+  ],
+  "scale_100k": {
+    "record_count": 100000,
+    "v3_fit_s": 7.5002,
+    "v3_rss_delta_mb": 38.797,
+    "v3_dimensions": 203773,
+    "v3_directed_edges": 407517,
+    "retrieval_queries": 50,
+    "retrieval_top1_accuracy_pct": 100.0,
+    "retrieval_avg_ms": 0.2465,
+    "retrieval_p95_ms": 0.3649,
+    "estimated_original_prompt_tokens": 7996000,
+    "original_context_limit": 16384,
+    "original_inference_skipped": true,
+    "skip_reason": "Contexto estimado excede muitas vezes a janela de 16.384 tokens.",
+    "v3_llm_summary": {
+      "cases": 3,
+      "successful_processes": 3,
+      "all_correct_cases": 3,
+      "field_accuracy_pct": 100.0,
+      "avg_prompt_chars": 592,
+      "avg_prompt_tokens": 208,
+      "avg_retrieval_ms": 0.3132,
+      "avg_elapsed_s": 5.776,
+      "avg_prompt_tps": 597.1,
+      "avg_generation_tps": 15.2,
+      "avg_vram_peak_mb": 4614.0,
+      "max_vram_peak_mb": 4651.0
+    },
+    "v3_llm_results": [
+      {
+        "mode": "v3_fast",
+        "case": 1,
+        "record_id": "R000001",
+        "record_name": "NEBULA-000001",
+        "context_size": 4096,
+        "returncode": 0,
+        "inference_succeeded": true,
+        "prompt_chars": 592,
+        "prompt_bytes": 610,
+        "prompt_tokens": 208,
+        "retrieval_ms": 0.1706,
+        "retrieval_top1_correct": true,
+        "retrieved_ids": [
+          "R000001"
+        ],
+        "elapsed_s": 5.894,
+        "generation_tps": 14.8,
+        "prompt_tps": 598.2,
+        "vram_peak_mb": 4620.0,
+        "gpu_util_peak_pct": 100.0,
+        "power_peak_w": 50.08,
+        "answer": "ZX-212648 | 117 | FluxPro-B13 | E101 | 37",
+        "evaluation": {
+          "matched": {
+            "code": true,
+            "hours": true,
+            "fluid": true,
+            "alarm": true,
+            "pressure": true
+          },
+          "correct_fields": 5,
+          "total_fields": 5,
+          "all_correct": true,
+          "expected": {
+            "code": "ZX-212648",
+            "hours": "117",
+            "fluid": "FluxPro-B13",
+            "alarm": "E101",
+            "pressure": "37"
+          }
+        },
+        "error_tail": ""
+      },
+      {
+        "mode": "v3_fast",
+        "case": 2,
+        "record_id": "R050000",
+        "record_name": "NEBULA-050000",
+        "context_size": 4096,
+        "returncode": 0,
+        "inference_succeeded": true,
+        "prompt_chars": 592,
+        "prompt_bytes": 610,
+        "prompt_tokens": 208,
+        "retrieval_ms": 0.4012,
+        "retrieval_top1_correct": true,
+        "retrieved_ids": [
+          "R050000"
+        ],
+        "elapsed_s": 5.78,
+        "generation_tps": 15.5,
+        "prompt_tps": 592.5,
+        "vram_peak_mb": 4651.0,
+        "gpu_util_peak_pct": 46.0,
+        "power_peak_w": 49.0,
+        "answer": "ZX-154729 | 206 | FluxPro-C03 | E500 | 54",
+        "evaluation": {
+          "matched": {
+            "code": true,
+            "hours": true,
+            "fluid": true,
+            "alarm": true,
+            "pressure": true
+          },
+          "correct_fields": 5,
+          "total_fields": 5,
+          "all_correct": true,
+          "expected": {
+            "code": "ZX-154729",
+            "hours": "206",
+            "fluid": "FluxPro-C03",
+            "alarm": "E500",
+            "pressure": "54"
+          }
+        },
+        "error_tail": ""
+      },
+      {
+        "mode": "v3_fast",
+        "case": 3,
+        "record_id": "R100000",
+        "record_name": "NEBULA-100000",
+        "context_size": 4096,
+        "returncode": 0,
+        "inference_succeeded": true,
+        "prompt_chars": 592,
+        "prompt_bytes": 610,
+        "prompt_tokens": 208,
+        "retrieval_ms": 0.3679,
+        "retrieval_top1_correct": true,
+        "retrieved_ids": [
+          "R100000"
+        ],
+        "elapsed_s": 5.654,
+        "generation_tps": 15.3,
+        "prompt_tps": 600.6,
+        "vram_peak_mb": 4571.0,
+        "gpu_util_peak_pct": 75.0,
+        "power_peak_w": 48.44,
+        "answer": "ZX-104729 | 332 | FluxPro-E06 | E100 | 37",
+        "evaluation": {
+          "matched": {
+            "code": true,
+            "hours": true,
+            "fluid": true,
+            "alarm": true,
+            "pressure": true
+          },
+          "correct_fields": 5,
+          "total_fields": 5,
+          "all_correct": true,
+          "expected": {
+            "code": "ZX-104729",
+            "hours": "332",
+            "fluid": "FluxPro-E06",
+            "alarm": "E100",
+            "pressure": "37"
+          }
+        },
+        "error_tail": ""
+      }
+    ]
+  }
+}

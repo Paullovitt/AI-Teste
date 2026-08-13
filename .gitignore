@@ -17,3 +17,5 @@ venv/
 Thumbs.db
 *.tmp
 *.log
+tools/llama.cpp/
+tools/downloads/

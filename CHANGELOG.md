@@ -1,5 +1,14 @@
 # Changelog experimental
 
+## Configuração Qwen3 8B — 2026-08-13
+
+- modelo padrão alterado para Qwen3 8B Q4_K_M em `models/`;
+- runtime local `llama.cpp` CUDA detectado automaticamente em `tools/`;
+- offload de GPU e threads de CPU tornados configuráveis;
+- scripts Windows atualizados para priorizar o ambiente `.venv`;
+- testes unitários adicionados para memória e configuração do runner;
+- documentação de instalação, execução e licença MIT adicionada.
+
 ## V3 Fast / publicação atual
 
 - vocabulário textual movido para blob UTF-8 mapeado com `mmap`;
