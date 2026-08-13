@@ -1,0 +1,18 @@
+{
+  "returncode": 0,
+  "model": "Qwen3-8B-Q4_K_M.gguf",
+  "gpu_layers": 24,
+  "cpu_threads": 6,
+  "elapsed_s": 21.84,
+  "generation_tps": 16.2,
+  "prompt_tps": 360.1,
+  "vram_peak_mb": 4731.0,
+  "vram_avg_mb": 4434.5,
+  "gpu_util_peak_pct": 63.0,
+  "gpu_util_avg_pct": 34.7,
+  "power_peak_w": 49.24,
+  "temp_peak_c": 55.0,
+  "samples": 131,
+  "output": "Loading model... \n\n▄▄ ▄▄\n██ ██\n██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄\n██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██\n██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀\n                                    ██    ██\n                                    ▀▀    ▀▀\n\nbuild      : b10416-981184e49\nmodel      : C:\\Users\\USER\\Downloads\\CODIGOS\\TESTE\\models\\Qwen3-8B-Q4_K_M.gguf\nftype      : Q4_K - Medium\nmodalities : text\n\navailable commands:\n  /exit or Ctrl+C     stop or exit\n  /regen              regenerate the last response\n  /clear              clear the chat history\n  /read <file>        add a text file\n  /glob <pattern>     add text files using globbing pattern\n\n\n\n> /no_think Escreva em português do Brasil um texto técnico de 180 a 220 palavras sobre manutenção preventiva de máquinas CNC. Explique objetivo, inspeções mecânicas, lubrificação, limpeza, verificação elétrica, registro de ocorrências e benefícios. Termine o texto completamente.\nA manutenção preventiva de máquinas CNC é um procedimento essencial para garantir o desempenho, segurança e longevidade dos equipamentos. Seu objetivo principal é identificar e corrigir possíveis falhas antes que elas se manifestem, evitando paradas não programadas e reduzindo custos operacionais. Durante esse processo, são realizadas inspeções mecânicas para verificar o estado dos componentes como correias, engrenagens e eixos. A lubrificação adequada dos pontos críticos é fundamental para minimizar o desgaste e garantir a fluidez dos movimentos. A limpeza dos componentes e da área de trabalho evita a acumulação de poeira e resíduos, que podem causar falhas elétricas ou mecânicas. A verificação elétrica inclui o teste de cabos, conectores e circuitos, assegurando a integridade do sistema. Todo procedimento é registrado em fichas técnicas, permitindo o acompanhamento da história do equipamento. Os benefícios da manutenção preventiva incluem aumento da produtividade, redução de custos com reparos e prolongamento da vida útil das máquinas CNC. Essa prática é indispensável para manter a eficiência e a confiabilidade dos processos industriais.\n\n[ Prompt: 360.1 t/s | Generation: 16.2 t/s ]",
+  "stderr_tail": ""
+}

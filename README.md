@@ -1,10 +1,28 @@
 # AI-Teste — memória dimensional externa para LLM local
 
+- **Autor:** Paulo Augusto
+- **Licença:** MIT (2026)
+
 Projeto experimental para testar uma memória persistente externa, estatística e esparsa, usada junto a um LLM pequeno executado localmente com `llama.cpp`.
 
 A proposta principal é não manter todo o histórico dentro da janela de contexto do Transformer. Em vez disso, os fatos ficam fora do LLM e são recuperados antes de cada geração.
 
-## Modelo usado nos testes
+## Modelos e configuração
+
+### Configuração local preparada
+
+- Qwen3 8B (8,2 bilhões de parâmetros)
+- quantização: Q4_K_M / GGUF oficial
+- arquivo: `models/Qwen3-8B-Q4_K_M.gguf` (~5,03 GB)
+- executor: `llama.cpp` b10416 com CUDA 12.4
+- offload padrão: 24 camadas na GPU, configurável por `LLM_GPU_LAYERS`
+- CPU: 6 threads, configurável por `LLM_CPU_THREADS`
+- hardware validado: NVIDIA RTX 3050 6 GB, Ryzen 5 5600X e 32 GB de RAM
+
+Essa configuração compara a mesma família Qwen em uma escala maior e mantém
+folga de VRAM para o Windows, o KV cache e os buffers do `llama.cpp`.
+
+### Modelo dos resultados históricos versionados
 
 - Qwen3 1.7B
 - quantização: Q4_K_M / GGUF
@@ -13,7 +31,9 @@ A proposta principal é não manter todo o histórico dentro da janela de contex
 - CPU: Intel Core i7-10700F
 - RAM física: aproximadamente 15 GB
 
-O arquivo do modelo **não está neste repositório**. O código procura por `Qwen3-1.7B-Q4_K_M.gguf` na raiz do projeto ou pelo caminho definido em `LLM_MODEL`.
+Os arquivos dos modelos **não são versionados no Git**. Nesta instalação, o
+código procura `models/Qwen3-8B-Q4_K_M.gguf` ou usa o caminho definido em
+`LLM_MODEL`.
 
 ## Ideia da memória
 
@@ -41,7 +61,7 @@ memórias mais relevantes
    ↓
 prompt pequeno
    ↓
-Qwen3 1.7B
+Qwen3 8B nesta instalação
    ↓
 resposta
 ```
@@ -146,48 +166,136 @@ Foram consultados registros no início, meio e fim do conjunto de 100 mil memór
 - `benchmark_*.py` / `teste_*.py` — benchmarks e experimentos reproduzíveis.
 - `results/` — snapshots JSON dos testes executados.
 - `docs/` — metodologia, arquitetura e relatórios históricos.
+- `tests/` — testes unitários da memória e do runner local.
+- `models/` — modelos GGUF locais ignorados pelo Git.
+- `tools/llama.cpp/` — runtime CUDA local ignorado pelo Git.
+
+## Principais classes e funções
+
+- `DimensionalMemoryFinal.fit(records)` — constrói o índice lexical, grafo de
+  relações e docstore binário.
+- `DimensionalMemoryFinal.search(query, k)` — recupera os registros mais
+  relevantes sem enviar o histórico completo ao LLM.
+- `DimensionalMemoryFinal.word_info(word, top)` — inspeciona frequência e
+  relações direcionadas de uma dimensão.
+- `benchmark_llm.run(prompt, ...)` — executa o GGUF pelo `llama-cli` e coleta
+  latência, throughput e métricas NVIDIA.
+- `DimensionalChat.ask(...)` — combina recuperação externa e geração single-turn.
 
 ## Instalação
 
-Python 3.10+:
+Requisitos:
 
-```bash
-pip install -r requirements.txt
+- Windows 10/11 x64;
+- Python 3.10 ou superior;
+- driver NVIDIA compatível com CUDA 12.4 para aceleração por GPU;
+- cerca de 7 GB livres para runtime e modelo.
+
+Crie o ambiente e instale a dependência Python:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Também é necessário instalar `llama.cpp` e disponibilizar `llama-cli` no `PATH`, ou definir:
+O runner procura o `llama.cpp` nesta ordem: `LLAMA_CLI`,
+`tools\llama.cpp\llama-cli.exe`, `PATH` e instalação WinGet. Para uma instalação
+global alternativa:
+
+```powershell
+winget install llama.cpp
+```
+
+O Qwen3 8B Q4_K_M oficial pode ser baixado diretamente:
+
+```powershell
+New-Item -ItemType Directory -Force models
+curl.exe -L -o models\Qwen3-8B-Q4_K_M.gguf "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q4_K_M.gguf?download=true"
+```
+
+Checksum esperado do GGUF:
 
 ```text
-LLAMA_CLI=C:\caminho\para\llama-cli.exe
+SHA256 d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
 ```
 
-Para o modelo:
+Configurações opcionais:
+
+| Variável | Padrão | Função |
+|---|---:|---|
+| `LLM_MODEL` | `models\Qwen3-8B-Q4_K_M.gguf` | caminho para outro GGUF |
+| `LLAMA_CLI` | runtime local | caminho para outro `llama-cli.exe` |
+| `LLM_GPU_LAYERS` | `24` | camadas descarregadas na GPU; use menos se faltar VRAM |
+| `LLM_CPU_THREADS` | `6` | threads usadas na inferência |
+
+Exemplo de sobrescrita temporária:
 
 ```text
-LLM_MODEL=C:\caminho\para\Qwen3-1.7B-Q4_K_M.gguf
+set LLM_GPU_LAYERS=20
+set LLM_MODEL=D:\modelos\outro-modelo.gguf
 ```
-
-Se `LLM_MODEL` não for definido, `benchmark_llm.py` procura `Qwen3-1.7B-Q4_K_M.gguf` na raiz do projeto.
 
 ## Como reproduzir
 
 Teste da memória final sem LLM:
 
-```bash
-python benchmark_v3fast_100k.py
+```powershell
+.\.venv\Scripts\python.exe benchmark_v3fast_100k.py
 ```
 
 Teste final com 100 mil memórias + LLM:
 
-```bash
-python teste_final_ultracompact_llm.py
+```powershell
+.\.venv\Scripts\python.exe teste_final_ultracompact_llm.py
 ```
 
 Chat persistente:
 
-```bash
-python chat_memoria_dimensional.py
+```powershell
+.\.venv\Scripts\python.exe chat_memoria_dimensional.py
 ```
+
+No Windows também é possível abrir `TESTAR_MODELO.bat`,
+`CHAT_MEMORIA_DIMENSIONAL.bat` ou `RUN_FINAL_100K.bat`.
+
+## Testes automatizados
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Os testes cobrem recuperação exata, consulta sem resultado, relações entre
+dimensões, limite de recorrência, validação de configuração e montagem do
+comando do `llama.cpp`. O benchmark com o modelo real é executado separadamente
+porque mede também GPU, VRAM e throughput.
+
+## Comparativo pesado — memória original vs V3 Fast
+
+```powershell
+.\.venv\Scripts\python.exe benchmark_original_vs_v3fast_qwen3_8b.py
+```
+
+O benchmark usa o mesmo Qwen3 8B e os mesmos fatos/perguntas em dois modos:
+histórico completo no prompt e recuperação top-3 pela `DimensionalMemoryFinal`.
+Na execução validada nesta máquina, o cenário de 180 memórias apresentou:
+
+| Métrica | Histórico original | Memory V3 Fast |
+|---|---:|---:|
+| Casos totalmente corretos | 0/6 | **6/6** |
+| Acerto dos cinco campos | 80% | **100%** |
+| Tokens médios do prompt | 14.518 | **208** |
+| Tempo médio total | 35,01 s | **5,85 s** |
+| VRAM pico média | 5.817 MB | **4.709 MB** |
+
+A redução medida foi de 98,57% nos tokens, 83,30% no tempo e 19,05% na
+VRAM. Com 320 memórias, o histórico de 25.712 tokens excedeu a janela 16K em
+3/3 casos; a V3 Fast respondeu corretamente nos 3/3. Em 100 mil memórias, a
+busca top-1 acertou 50/50 consultas em média de 0,2465 ms e o LLM acertou 3/3.
+
+O relatório completo está em
+[`docs/RELATORIO_QWEN3_8B_ORIGINAL_VS_V3_FAST.md`](docs/RELATORIO_QWEN3_8B_ORIGINAL_VS_V3_FAST.md),
+e os dados brutos em
+[`results/benchmark_original_vs_v3fast_qwen3_8b_latest.json`](results/benchmark_original_vs_v3fast_qwen3_8b_latest.json).
 
 Mais detalhes em [`docs/REPRODUCAO.md`](docs/REPRODUCAO.md).
 
@@ -205,4 +313,11 @@ Modelos GGUF, docstores `.bin`, blobs de termos e datasets JSONL regeneráveis s
 
 ## Estado atual
 
-A versão recomendada para os experimentos é `DimensionalMemoryFinal`, baseada na implementação V3 Fast ultracompacta.
+A versão recomendada para os experimentos é `DimensionalMemoryFinal`, baseada
+na implementação V3 Fast ultracompacta. Esta instalação está configurada para
+o Qwen3 8B Q4_K_M, enquanto os relatórios históricos permanecem identificados
+como resultados do Qwen3 1.7B.
+
+## Licença
+
+MIT. Consulte [`LICENSE`](LICENSE). Copyright © 2026 Paulo Augusto.
