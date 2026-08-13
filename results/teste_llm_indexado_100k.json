@@ -1,0 +1,44 @@
+[
+  {
+    "i": 1,
+    "retrieval_ms": 12.189,
+    "all_correct": true,
+    "answer": "MEMÓRIA RECUPERADA:\n- Na máquina NEBULA-000001, o código de calibração é ZX-212648; a troca do filtro ocorre a cada 117 horas; o fluido especificado é FluxPro-B13; o alarme E101 indica pressão abaixo de 37 bar no circuito auxiliar.\n\nPERGUNTA:\nNa máquina NEBULA-000001, informe exatamente o código de calibração, o intervalo de troca do filtro  ... (truncated)\nCódigo de calibração: ZX-212648; intervalo de troca do filtro: 117 horas; fluido especificado: FluxPro-B13.",
+    "expected": [
+      "ZX-212648",
+      "117",
+      "FluxPro-B13"
+    ],
+    "generation_tps": 122.6,
+    "elapsed_s": 2.413,
+    "vram_peak_mb": 3982.0
+  },
+  {
+    "i": 50000,
+    "retrieval_ms": 12.212,
+    "all_correct": true,
+    "answer": "MEMÓRIA RECUPERADA:\n- Na máquina NEBULA-050000, o código de calibração é ZX-154729; a troca do filtro ocorre a cada 206 horas; o fluido especificado é FluxPro-C03; o alarme E500 indica pressão abaixo de 54 bar no circuito auxiliar.\n\nPERGUNTA:\nNa máquina NEBULA-050000, informe exatamente o código de calibração, o intervalo de troca do filtro  ... (truncated)\nCódigo de calibração: ZX-154729; intervalo de troca do filtro: 206 horas; fluido especificado: FluxPro-C03.",
+    "expected": [
+      "ZX-154729",
+      "206",
+      "FluxPro-C03"
+    ],
+    "generation_tps": 125.0,
+    "elapsed_s": 2.41,
+    "vram_peak_mb": 3984.0
+  },
+  {
+    "i": 100000,
+    "retrieval_ms": 13.35,
+    "all_correct": true,
+    "answer": "MEMÓRIA RECUPERADA:\n- Na máquina NEBULA-100000, o código de calibração é ZX-104729; a troca do filtro ocorre a cada 332 horas; o fluido especificado é FluxPro-E06; o alarme E100 indica pressão abaixo de 37 bar no circuito auxiliar.\n\nPERGUNTA:\nNa máquina NEBULA-100000, informe exatamente o código de calibração, o intervalo de troca do filtro  ... (truncated)\nCódigo de calibração: ZX-104729; intervalo de troca do filtro: 332 horas; fluido especificado: FluxPro-E06.",
+    "expected": [
+      "ZX-104729",
+      "332",
+      "FluxPro-E06"
+    ],
+    "generation_tps": 129.2,
+    "elapsed_s": 2.581,
+    "vram_peak_mb": 3984.0
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "returncode": 0,
+  "elapsed_s": 4.117,
+  "generation_tps": 128.5,
+  "prompt_tps": 316.4,
+  "vram_peak_mb": 2832.0,
+  "vram_avg_mb": 2381.4,
+  "gpu_util_peak_pct": 91.0,
+  "gpu_util_avg_pct": 36.3,
+  "power_peak_w": 125.38,
+  "temp_peak_c": 50.0,
+  "samples": 24,
+  "output": "Loading model... \n\n▄▄ ▄▄\n██ ██\n██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄\n██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██\n██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀\n                                    ██    ██\n                                    ▀▀    ▀▀\n\nbuild      : b10375-ba360efe1\nmodel      : <PROJECT_DIR>\\Qwen3-1.7B-Q4_K_M.gguf\nftype      : Q4_K - Medium\nmodalities : text\n\navailable commands:\n  /exit or Ctrl+C     stop or exit\n  /regen              regenerate the last response\n  /clear              clear the chat history\n  /read <file>        add a text file\n  /glob <pattern>     add text files using globbing pattern\n\n\n\n> /no_think Escreva em português do Brasil um texto técnico claro de aproximadamente 180 a 220 palavras sobre manutenção preventiva de máquinas CNC. Explique objetivo, inspeções mecânicas, lubrificação, limpeza, verificação elétrica, registro de ocorrências e benefícios. Não use tabela.\nA manutenção preventiva de máquinas CNC é fundamental para garantir a qualidade e a produtividade do processo. Seu objetivo é identificar e corrigir falhas antes que se tornem problemas graves, evitando danos e custos maiores. As inspeções mecânicas são realizadas periodicamente para verificar o estado das peças e componentes, garantindo a segurança e a funcionalidade. A lubrificação adequada é essencial para reduzir o desgaste e evitar o desgaste acelerado dos componentes. A limpeza dos acessórios e do ambiente de operação é outra etapa crítica, evitando o acúmulo de poeira e o desgaste prematuro. A verificação elétrica é importante para garantir o funcionamento adequado dos sistemas eletrônicos, evitando falhas inesperadas. O registro de ocorrências permite monitorar o desgaste e prever possíveis falhas. O benefício principal é a redução de custos, aumento da vida útil da máquina e melhoria da qualidade do produto. Portanto, a manutenção preventiva é uma estratégia essencial para\n\n[ Prompt: 316.4 t/s | Generation: 128.5 t/s ]",
+  "stderr_tail": ""
+}

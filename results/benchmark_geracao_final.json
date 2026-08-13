@@ -1,0 +1,15 @@
+{
+  "returncode": 0,
+  "elapsed_s": 3.611,
+  "generation_tps": 128.2,
+  "prompt_tps": 307.6,
+  "vram_peak_mb": 2862.0,
+  "vram_avg_mb": 2370.0,
+  "gpu_util_peak_pct": 89.0,
+  "gpu_util_avg_pct": 30.7,
+  "power_peak_w": 124.78,
+  "temp_peak_c": 54.0,
+  "samples": 22,
+  "output": "Loading model... \n\n▄▄ ▄▄\n██ ██\n██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄\n██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██\n██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀\n                                    ██    ██\n                                    ▀▀    ▀▀\n\nbuild      : b10375-ba360efe1\nmodel      : <PROJECT_DIR>\\Qwen3-1.7B-Q4_K_M.gguf\nftype      : Q4_K - Medium\nmodalities : text\n\navailable commands:\n  /exit or Ctrl+C     stop or exit\n  /regen              regenerate the last response\n  /clear              clear the chat history\n  /read <file>        add a text file\n  /glob <pattern>     add text files using globbing pattern\n\n\n\n> /no_think Escreva em português do Brasil um texto técnico de 180 a 220 palavras sobre manutenção preventiva de máquinas CNC. Explique objetivo, inspeções mecânicas, lubrificação, limpeza, verificação elétrica, registro de ocorrências e benefícios. Termine o texto completamente.\nA manutenção preventiva de máquinas CNC é fundamental para garantir a operação segura e eficiente, evitando falhas e custos inesperados. O objetivo principal é prolongar a vida útil da máquina e manter seu desempenho dentro dos padrões esperados. As inspeções mecânicas incluem a verificação de componentes críticos, como eixos, correntes e acionadores. A lubrificação é essencial para reduzir o desgaste e evitar o acúmulo de poeira. A limpeza remove resíduos e impede a acumulação de partículas que podem prejudicar o funcionamento. A verificação elétrica garante a adequação do sistema de controle e dos circuitos. O registro de ocorrências permite monitorar tendências e prever problemas. Os benefícios incluem maior produtividade, redução de custos e aumento da segurança operacional.\n\n[ Prompt: 307.6 t/s | Generation: 128.2 t/s ]",
+  "stderr_tail": ""
+}

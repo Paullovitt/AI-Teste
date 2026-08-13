@@ -1,0 +1,108 @@
+TESTE DE ESCALA DA MEMÓRIA DIMENSIONAL
+======================================
+
+Modelo: Qwen3 1.7B Q4_K_M / llama.cpp Vulkan
+Máquina: GTX 1660 SUPER 6 GB, i7-10700F, ~15 GB RAM
+
+1) REFERÊNCIA ANTERIOR — MEMÓRIA PADRÃO POR CONTEXTO
+----------------------------------------------------
+150 memórias no histórico completo (janela 16K):
+- acerto de campos: 86,7%
+- acerto completo: 4/5
+- prompt médio: 34.376 caracteres
+- tempo médio: 32,412 s por consulta
+- geração: 64,3 tokens/s
+- VRAM pico média: 4.344 MB
+
+Memória dimensional com as mesmas 150 memórias:
+- acerto: 100%
+- prompt médio: 1.068 caracteres
+- tempo médio: 2,765 s
+- geração: 112,96 tokens/s
+- VRAM pico: 2.983 MB
+
+Com 250 memórias, o histórico padrão produziu 20.529 tokens e excedeu a janela de 16.384 tokens. A memória dimensional continuou respondendo normalmente.
+
+2) ESCALA — 10.000 MEMÓRIAS
+----------------------------
+Estrutura dimensional original (busca linear):
+- memórias: 10.000
+- dimensões: 23.773
+- arestas direcionadas: 47.517
+- fatos em disco (JSONL compacto): 2,47 MB
+- RAM após montar estrutura: ~87,8 MB no processo do benchmark
+- RAM adicionada em relação ao início: ~72,4 MB
+- construção do índice matemático: 0,90 s
+- acerto top-1: 100% (10/10)
+- busca média: 1.355 ms
+- busca máxima: 1.378 ms
+- Qwen com memórias recuperadas: 3/3 respostas corretas
+
+Histórico equivalente:
+- 2.119.527 caracteres
+- estimativa aproximada: 529 mil a 706 mil tokens
+- portanto não cabe em uma janela de contexto normal de 16K/32K.
+
+3) ESCALA — 100.000 MEMÓRIAS, BUSCA LINEAR
+------------------------------------------
+- memórias: 100.000
+- dimensões: 203.773
+- arestas direcionadas: 407.517
+- fatos em disco (JSONL compacto): 24,696 MB
+- construção da estrutura: 9,105 s
+- RAM observada após fit: ~717 MB
+- acerto top-1: 100%
+- busca média: 14.992 ms (~15 s)
+- Qwen: 2/2 respostas corretas
+
+Histórico equivalente:
+- 21.195.251 caracteres
+- estimativa aproximada: 5,30 a 7,07 milhões de tokens
+- inviável como memória padrão baseada em histórico dentro do contexto.
+
+4) OTIMIZAÇÃO — ÍNDICE INVERTIDO DAS DIMENSÕES ESPARSAS
+--------------------------------------------------------
+Foi adicionado um índice palavra/dimensão -> registros, priorizando dimensões raras.
+A representação continua sendo a mesma memória dimensional; mudou apenas a forma de localizar candidatos.
+
+100.000 memórias com índice:
+- dimensões: 203.773
+- termos indexados: 203.773
+- construção: 10,124 s
+- RAM total observada no processo: ~780 MB
+- acerto: 100% (10/10)
+- busca média: 12,289 ms
+- mediana: 12,253 ms
+- máximo: 12,540 ms
+
+Comparação da busca em 100 mil memórias:
+- linear: ~14.992 ms
+- indexada: ~12,289 ms
+- ganho aproximado: 1.220x
+
+5) TESTE REAL DO QWEN COM 100.000 MEMÓRIAS INDEXADAS
+-----------------------------------------------------
+Foram consultadas memórias nas posições 1, 50.000 e 100.000.
+
+Resultado:
+- 3/3 respostas com código, horas e fluido corretos
+- recuperação: 12,2 a 13,4 ms
+- geração: 122,6 a 129,2 tokens/s
+- tempo total de geração: 2,41 a 2,58 s
+- VRAM pico observada: ~3.982 a 3.984 MB
+
+CONCLUSÃO
+---------
+A memória dimensional funcionou em 100 mil registros com 100% de acerto nos testes sintéticos.
+A versão inicial não escalava bem porque fazia varredura linear. O índice invertido das dimensões reduziu a busca de ~15 segundos para ~12 milissegundos.
+
+A memória padrão por histórico já excedeu uma janela de 16K com apenas 250 memórias neste formato. Em 10 mil e 100 mil registros, o histórico equivalente teria centenas de milhares ou milhões de tokens, portanto não é uma alternativa prática para memória persistente completa.
+
+Arquivos principais:
+- benchmark_escala_10000.json
+- benchmark_escala_100000.json
+- benchmark_indexado_100000.json
+- teste_llm_indexado_100k.json
+- dimensional_memory_indexed.py
+- memoria_fatos_10000.jsonl
+- memoria_fatos_100000.jsonl

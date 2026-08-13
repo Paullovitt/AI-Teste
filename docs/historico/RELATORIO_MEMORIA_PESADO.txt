@@ -1,0 +1,40 @@
+BENCHMARK PESADO: MEMÃ“RIA PADRÃƒO vs MEMÃ“RIA DIMENSIONAL
+======================================================
+MemÃ³rias: 250 | dimensÃµes esparsas: 1272 | arestas direcionadas: 2624
+HistÃ³rico completo: 56,749 caracteres | arquivo dimensional: 644,663 bytes
+
+MEMÃ“RIA PADRÃƒO (histÃ³rico completo no contexto):
+{
+  "cases": 5,
+  "all_correct_cases": 0,
+  "field_accuracy_pct": 0.0,
+  "avg_prompt_chars": 57076,
+  "avg_retrieval_ms": 0.0,
+  "avg_elapsed_s": 1.909,
+  "avg_generation_tps": 0.0,
+  "avg_prompt_tps": 0.0,
+  "avg_vram_peak_mb": 4367.0,
+  "max_vram_peak_mb": 4367.0,
+  "avg_gpu_peak_pct": 28.2,
+  "avg_power_peak_w": 55.0
+}
+
+MEMÃ“RIA DIMENSIONAL (top-3 recuperados):
+{
+  "cases": 5,
+  "all_correct_cases": 5,
+  "field_accuracy_pct": 100.0,
+  "avg_prompt_chars": 1067.8,
+  "avg_retrieval_ms": 46.1194,
+  "avg_elapsed_s": 2.727,
+  "avg_generation_tps": 113.5,
+  "avg_prompt_tps": 617.26,
+  "avg_vram_peak_mb": 3012.0,
+  "max_vram_peak_mb": 3018.0,
+  "avg_gpu_peak_pct": 71.6,
+  "avg_power_peak_w": 110.3
+}
+
+ReduÃ§Ã£o mÃ©dia de caracteres de prompt: 98.1%
+ReduÃ§Ã£o mÃ©dia de tempo total: -42.8%
+DiferenÃ§a mÃ©dia de VRAM pico: -1355.0 MB

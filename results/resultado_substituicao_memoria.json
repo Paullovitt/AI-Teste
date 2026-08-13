@@ -1,0 +1,166 @@
+{
+  "architecture": {
+    "llm_history": "single-turn; sem histórico persistente do llama.cpp",
+    "persistent_memory": "somente memoria_chat_TESTE.json via vetores esparsos + arestas direcionadas + recorrência"
+  },
+  "stats_before_restart": {
+    "records": 3,
+    "user_records": 3,
+    "assistant_records": 0,
+    "dimensions": 39,
+    "directed_edges": 48,
+    "file": "<PROJECT_DIR>\\memoria_chat_TESTE.json",
+    "bytes": 1059
+  },
+  "stats_after_restart": {
+    "records": 3,
+    "user_records": 3,
+    "assistant_records": 0,
+    "dimensions": 39,
+    "directed_edges": 48,
+    "file": "<PROJECT_DIR>\\memoria_chat_TESTE.json",
+    "bytes": 1059
+  },
+  "tests": [
+    {
+      "query": "Qual é o código de calibração da minha máquina de teste?",
+      "without_memory": {
+        "answer": "Não foi possível recuperar o código de calibração da sua máquina de teste. Não há registro de informações relacionadas a esse item na memória dimensional.",
+        "retrieved": [],
+        "retrieval_ms": 0.0002,
+        "generation_tps": 128.7,
+        "prompt_tps": 484.5,
+        "vram_peak_mb": 2911.0,
+        "elapsed_s": 2.487,
+        "memory": {
+          "records": 3,
+          "user_records": 3,
+          "assistant_records": 0,
+          "dimensions": 39,
+          "directed_edges": 48,
+          "file": "<PROJECT_DIR>\\memoria_chat_TESTE.json",
+          "bytes": 1059
+        }
+      },
+      "with_dimensional_memory": {
+        "answer": "O código de calibração da sua máquina de teste, Boreal-7, é ZX-4819.",
+        "retrieved": [
+          {
+            "id": "M000001",
+            "text": "Quero que lembre: o nome da minha máquina de teste é Boreal-7 e o código de calibração é ZX-4819.",
+            "recurrence": 1,
+            "cosine": 0.7767,
+            "relation": 0.1149,
+            "score": 0.6754,
+            "role": "user",
+            "raw_score": 0.6754
+          },
+          {
+            "id": "M000003",
+            "text": "Estou fazendo um teste de memória persistente local neste computador.",
+            "recurrence": 1,
+            "cosine": 0.1906,
+            "relation": 0.0629,
+            "score": 0.2094,
+            "role": "user",
+            "raw_score": 0.2094
+          },
+          {
+            "id": "M000002",
+            "text": "Quero que lembre também: na Boreal-7, a troca do filtro é feita a cada 275 horas e o fluido utilizado é NexoCut R4.",
+            "recurrence": 1,
+            "cosine": 0.1518,
+            "relation": 0.0498,
+            "score": 0.1769,
+            "role": "user",
+            "raw_score": 0.1769
+          }
+        ],
+        "retrieval_ms": 0.2166,
+        "generation_tps": 128.9,
+        "prompt_tps": 612.5,
+        "vram_peak_mb": 2913.0,
+        "elapsed_s": 2.57,
+        "memory": {
+          "records": 3,
+          "user_records": 3,
+          "assistant_records": 0,
+          "dimensions": 39,
+          "directed_edges": 48,
+          "file": "<PROJECT_DIR>\\memoria_chat_TESTE.json",
+          "bytes": 1059
+        }
+      }
+    },
+    {
+      "query": "Na Boreal-7, qual é o intervalo de troca do filtro e qual fluido eu uso?",
+      "without_memory": {
+        "answer": "Não foi encontrada informação sobre o intervalo de troca do filtro e o fluido utilizado no espaço Boreal-7.",
+        "retrieved": [],
+        "retrieval_ms": 0.0002,
+        "generation_tps": 128.2,
+        "prompt_tps": 558.8,
+        "vram_peak_mb": 2910.0,
+        "elapsed_s": 2.242,
+        "memory": {
+          "records": 3,
+          "user_records": 3,
+          "assistant_records": 0,
+          "dimensions": 39,
+          "directed_edges": 48,
+          "file": "<PROJECT_DIR>\\memoria_chat_TESTE.json",
+          "bytes": 1059
+        }
+      },
+      "with_dimensional_memory": {
+        "answer": "Na Boreal-7, o intervalo de troca do filtro é de 275 horas, e o fluido utilizado é NexoCut R4.",
+        "retrieved": [
+          {
+            "id": "M000002",
+            "text": "Quero que lembre também: na Boreal-7, a troca do filtro é feita a cada 275 horas e o fluido utilizado é NexoCut R4.",
+            "recurrence": 1,
+            "cosine": 0.6491,
+            "relation": 0.0689,
+            "score": 0.568,
+            "role": "user",
+            "raw_score": 0.568
+          },
+          {
+            "id": "M000001",
+            "text": "Quero que lembre: o nome da minha máquina de teste é Boreal-7 e o código de calibração é ZX-4819.",
+            "recurrence": 1,
+            "cosine": 0.4847,
+            "relation": 0.0694,
+            "score": 0.4398,
+            "role": "user",
+            "raw_score": 0.4398
+          },
+          {
+            "id": "M000003",
+            "text": "Estou fazendo um teste de memória persistente local neste computador.",
+            "recurrence": 1,
+            "cosine": 0.0616,
+            "relation": 0.0176,
+            "score": 0.101,
+            "role": "user",
+            "raw_score": 0.101
+          }
+        ],
+        "retrieval_ms": 0.2622,
+        "generation_tps": 121.7,
+        "prompt_tps": 621.9,
+        "vram_peak_mb": 2911.0,
+        "elapsed_s": 2.591,
+        "memory": {
+          "records": 3,
+          "user_records": 3,
+          "assistant_records": 0,
+          "dimensions": 39,
+          "directed_edges": 48,
+          "file": "<PROJECT_DIR>\\memoria_chat_TESTE.json",
+          "bytes": 1059
+        }
+      }
+    }
+  ]
+}

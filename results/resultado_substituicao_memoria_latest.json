@@ -1,0 +1,120 @@
+{
+  "architecture": {
+    "llm_history": "single-turn; sem histórico persistente do llama.cpp",
+    "persistent_memory": "UltraCompactDimensionalMemoryV3Fast"
+  },
+  "stats_before_restart": {
+    "records": 3,
+    "user_records": 3,
+    "dimensions": 39,
+    "directed_edges": 48,
+    "memory_file": "<PROJECT_DIR>\\memoria_chat_TESTE.json",
+    "memory_file_bytes": 1118,
+    "implementation": "UltraCompactDimensionalMemoryV3Fast"
+  },
+  "stats_after_restart": {
+    "records": 3,
+    "user_records": 3,
+    "dimensions": 39,
+    "directed_edges": 48,
+    "memory_file": "<PROJECT_DIR>\\memoria_chat_TESTE.json",
+    "memory_file_bytes": 1118,
+    "implementation": "UltraCompactDimensionalMemoryV3Fast"
+  },
+  "tests": [
+    {
+      "query": "Qual é o código de calibração da minha máquina de teste?",
+      "without_memory": {
+        "answer": "MEMÓRIA DIMENSIONAL RECUPERADA:\n(nenhuma memória rele ... (truncated)\nNão encontrou essa informação.",
+        "retrieved": [],
+        "retrieval_ms": 0.0003,
+        "generation_tps": 135.6,
+        "prompt_tps": 407.6,
+        "vram_peak_mb": 4375.0,
+        "elapsed_s": 2.177,
+        "memory": {
+          "records": 3,
+          "user_records": 3,
+          "dimensions": 39,
+          "directed_edges": 48,
+          "memory_file": "<PROJECT_DIR>\\memoria_chat_TESTE.json",
+          "memory_file_bytes": 1118,
+          "implementation": "UltraCompactDimensionalMemoryV3Fast"
+        }
+      },
+      "with_dimensional_memory": {
+        "answer": "MEMÓRIA DIMENSIONAL RECUPERADA:\n- [M000001] Quero que  ... (truncated)\nO código de calibração da sua máquina de teste, Boreal-7, é ZX-4819.",
+        "retrieved": [
+          {
+            "id": "M000001",
+            "text": "Quero que lembre: o nome da minha máquina de teste é Boreal-7 e o código de calibração é ZX-4819.",
+            "recurrence": 1,
+            "score": 20.9801,
+            "role": "user"
+          }
+        ],
+        "retrieval_ms": 0.1495,
+        "generation_tps": 130.7,
+        "prompt_tps": 559.9,
+        "vram_peak_mb": 4667.0,
+        "elapsed_s": 2.269,
+        "memory": {
+          "records": 3,
+          "user_records": 3,
+          "dimensions": 39,
+          "directed_edges": 48,
+          "memory_file": "<PROJECT_DIR>\\memoria_chat_TESTE.json",
+          "memory_file_bytes": 1118,
+          "implementation": "UltraCompactDimensionalMemoryV3Fast"
+        }
+      }
+    },
+    {
+      "query": "Na Boreal-7, qual é o intervalo de troca do filtro e qual fluido eu uso?",
+      "without_memory": {
+        "answer": "MEMÓRIA DIMENSIONAL RECUPERADA:\n(nenhuma memória rele ... (truncated)\nNão encontrou essa informação.",
+        "retrieved": [],
+        "retrieval_ms": 0.0003,
+        "generation_tps": 137.3,
+        "prompt_tps": 460.4,
+        "vram_peak_mb": 4644.0,
+        "elapsed_s": 2.149,
+        "memory": {
+          "records": 3,
+          "user_records": 3,
+          "dimensions": 39,
+          "directed_edges": 48,
+          "memory_file": "<PROJECT_DIR>\\memoria_chat_TESTE.json",
+          "memory_file_bytes": 1118,
+          "implementation": "UltraCompactDimensionalMemoryV3Fast"
+        }
+      },
+      "with_dimensional_memory": {
+        "answer": "MEMÓRIA DIMENSIONAL RECUPERADA:\n- [M000002] Quero que  ... (truncated)\nNa Boreal-7, o intervalo de troca do filtro é de 275 horas, e o fluido utilizado é NexoCut R4.",
+        "retrieved": [
+          {
+            "id": "M000002",
+            "text": "Quero que lembre também: na Boreal-7, a troca do filtro é feita a cada 275 horas e o fluido utilizado é NexoCut R4.",
+            "recurrence": 1,
+            "score": 20.9801,
+            "role": "user"
+          }
+        ],
+        "retrieval_ms": 0.1087,
+        "generation_tps": 115.5,
+        "prompt_tps": 624.9,
+        "vram_peak_mb": 4645.0,
+        "elapsed_s": 2.339,
+        "memory": {
+          "records": 3,
+          "user_records": 3,
+          "dimensions": 39,
+          "directed_edges": 48,
+          "memory_file": "<PROJECT_DIR>\\memoria_chat_TESTE.json",
+          "memory_file_bytes": 1118,
+          "implementation": "UltraCompactDimensionalMemoryV3Fast"
+        }
+      }
+    }
+  ]
+}

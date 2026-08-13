@@ -1,0 +1,21 @@
+{
+  "n": 100000,
+  "fit_s": 8.59,
+  "rss_before_mb": 16.1,
+  "rss_after_mb": 54.4,
+  "rss_delta_mb": 38.4,
+  "rss_peak_build_mb": 183.5,
+  "rss_peak_build_delta_mb": 167.5,
+  "dimensions": 203773,
+  "edges": 407517,
+  "postings_ints": 3300000,
+  "docstore_mb": 21.358,
+  "terms_blob_mb": 1.156,
+  "exact_accuracy_pct": 100.0,
+  "exact_ms_avg": 0.2108,
+  "assoc_top1_pct": 100,
+  "assoc_top5_pct": 100,
+  "assoc_ms_avg": 1.2711,
+  "word_info_ms_avg": 56.6603,
+  "word_info_ms_min": 55.3592
+}

@@ -1,0 +1,199 @@
+{
+  "memory": {
+    "dimensions": 92,
+    "records": 10,
+    "directed_edges": 133,
+    "atlas": {
+      "word": "atlas",
+      "dimension": 14,
+      "frequency": 42,
+      "before": [
+        [
+          "projeto",
+          42
+        ]
+      ],
+      "after": [
+        [
+          "o",
+          9
+        ],
+        [
+          "a",
+          8
+        ],
+        [
+          "utiliza",
+          7
+        ],
+        [
+          "verificar",
+          7
+        ],
+        [
+          "medir",
+          6
+        ],
+        [
+          "fica",
+          5
+        ]
+      ]
+    }
+  },
+  "tests": [
+    {
+      "id": "Q1",
+      "query": "No Projeto Atlas, qual é o intervalo da manutenção preventiva e qual fluido de corte devo usar?",
+      "retrieval_ms": 0.6949,
+      "retrieved": [
+        {
+          "id": "A2",
+          "text": "O Projeto Atlas utiliza exclusivamente o fluido de corte LubroMax V7 no circuito principal.",
+          "recurrence": 7,
+          "cosine": 0.419,
+          "relation": 0.2808,
+          "score": 0.4197
+        },
+        {
+          "id": "A1",
+          "text": "No Projeto Atlas, a manutenção preventiva principal deve ser realizada a cada 180 horas de operação.",
+          "recurrence": 8,
+          "cosine": 0.2976,
+          "relation": 0.1902,
+          "score": 0.3122
+        }
+      ],
+      "baseline": {
+        "returncode": 0,
+        "elapsed_s": 2.712,
+        "generation_tps": 130.2,
+        "prompt_tps": 331.4,
+        "vram_peak_mb": 2868.0,
+        "vram_avg_mb": 2191.6,
+        "gpu_util_peak_pct": 80.0,
+        "gpu_util_avg_pct": 16.8,
+        "power_peak_w": 126.74,
+        "temp_peak_c": 50.0,
+        "samples": 16,
+        "answer": "Não há dados suficientes para responder à pergunta sobre o intervalo da manutenção preventiva e o fluido de corte no Projeto Atlas. O Projeto Atlas refere-se a um conjunto de normas técnicas de manutenção para veículos de transporte público, e as especificações podem variar conforme o modelo do veículo e a fabricante. Portanto, é necessário consultar as especificações técnicas do modelo em questão para obter informações precisas."
+      },
+      "with_memory": {
+        "returncode": 0,
+        "elapsed_s": 2.381,
+        "generation_tps": 129.0,
+        "prompt_tps": 587.5,
+        "vram_peak_mb": 2868.0,
+        "vram_avg_mb": 2145.9,
+        "gpu_util_peak_pct": 80.0,
+        "gpu_util_avg_pct": 38.1,
+        "power_peak_w": 124.45,
+        "temp_peak_c": 49.0,
+        "samples": 15,
+        "answer": "MEMÓRIA RECUPERADA:\n- [A2] O Projeto Atlas utiliza exclusivamente o fluido de corte LubroMax V7 no circuito principal. (recorrência registrada: 7)\n- [A1] No P ... (truncated)\nNo Projeto Atlas, a manutenção preventiva principal deve ser realizada a cada 180 horas de operação, e o fluido de corte utilizado é LubroMax V7."
+      }
+    },
+    {
+      "id": "Q2",
+      "query": "No Projeto Atlas, depois de trocar a correia do eixo X, qual ajuste e procedimento devo fazer?",
+      "retrieval_ms": 0.7781,
+      "retrieved": [
+        {
+          "id": "A3",
+          "text": "Após trocar a correia do eixo X do Projeto Atlas, medir a tensão entre 85 e 95 Hz e depois executar o homing dos eixos.",
+          "recurrence": 6,
+          "cosine": 0.5872,
+          "relation": 0.193,
+          "score": 0.5331
+        },
+        {
+          "id": "A5",
+          "text": "Quando ocorrer o alarme E47 no Projeto Atlas, verificar primeiro o nível do reservatório de óleo e depois o sensor de pressão P3.",
+          "recurrence": 7,
+          "cosine": 0.2616,
+          "relation": 0.1778,
+          "score": 0.2794
+        }
+      ],
+      "baseline": {
+        "returncode": 0,
+        "elapsed_s": 2.827,
+        "generation_tps": 129.3,
+        "prompt_tps": 364.3,
+        "vram_peak_mb": 2868.0,
+        "vram_avg_mb": 2231.4,
+        "gpu_util_peak_pct": 68.0,
+        "gpu_util_avg_pct": 39.7,
+        "power_peak_w": 127.99,
+        "temp_peak_c": 53.0,
+        "samples": 17,
+        "answer": "No Projeto Atlas, após trocar a correia do eixo X, o ajuste e os procedimentos a serem realizados geralmente envolvem o alinhamento da correia com o eixo de transmissão. O ajuste típico inclui a verificação do alinhamento linear e angular da correia em relação ao eixo de transmissão, garantindo que a correia esteja paralela e alinhada corretamente. Além disso, é importante verificar a tensão da correia e garantir que ela este"
+      },
+      "with_memory": {
+        "returncode": 0,
+        "elapsed_s": 2.782,
+        "generation_tps": 127.6,
+        "prompt_tps": 643.1,
+        "vram_peak_mb": 2869.0,
+        "vram_avg_mb": 2257.8,
+        "gpu_util_peak_pct": 80.0,
+        "gpu_util_avg_pct": 42.9,
+        "power_peak_w": 125.93,
+        "temp_peak_c": 53.0,
+        "samples": 17,
+        "answer": "MEMÓRIA RECUPERADA:\n- [A3] Após trocar a correia do eixo X do Projeto Atlas, medir a tensão entre 85 e 95 Hz e depois executar o homing dos eixos. (recorrên ... (truncated)\nDepois de trocar a correia do eixo X do Projeto Atlas, você deve medir a tensão entre 85 e 95 Hz e executar o homing dos eixos.  \nO procedimento de homing dos eixos é registrado na recorrência 6.  \nA medição da tensão entre 85 e 95 Hz é parte do processo descrito na recorrência 6."
+      }
+    },
+    {
+      "id": "Q3",
+      "query": "O Projeto Atlas mostrou alarme E47. O que ele significa e o que devo verificar primeiro?",
+      "retrieval_ms": 0.6768,
+      "retrieved": [
+        {
+          "id": "A5",
+          "text": "Quando ocorrer o alarme E47 no Projeto Atlas, verificar primeiro o nível do reservatório de óleo e depois o sensor de pressão P3.",
+          "recurrence": 7,
+          "cosine": 0.6324,
+          "relation": 0.2359,
+          "score": 0.5785
+        },
+        {
+          "id": "A4",
+          "text": "No Projeto Atlas, o alarme E47 indica pressão baixa no circuito de lubrificação.",
+          "recurrence": 9,
+          "cosine": 0.3479,
+          "relation": 0.255,
+          "score": 0.3647
+        }
+      ],
+      "baseline": {
+        "returncode": 0,
+        "elapsed_s": 2.91,
+        "generation_tps": 128.6,
+        "prompt_tps": 323.4,
+        "vram_peak_mb": 2868.0,
+        "vram_avg_mb": 2180.2,
+        "gpu_util_peak_pct": 85.0,
+        "gpu_util_avg_pct": 39.8,
+        "power_peak_w": 128.02,
+        "temp_peak_c": 54.0,
+        "samples": 18,
+        "answer": "O código de alarme **E47** no Projeto Atlas indica que houve uma **redução de pressão no sistema de ar-condicionado**. Isso pode ocorrer devido a uma falha no compressor, na válvula de controle de pressão, ou em outros componentes do sistema.\n\nQuando você recebe um alerta de E47, o primeiro passo a ser realizada é **verificar a pressão do sistema**. Isso pode ser feito com um **manômetro de pressão**. A"
+      },
+      "with_memory": {
+        "returncode": 0,
+        "elapsed_s": 2.383,
+        "generation_tps": 129.0,
+        "prompt_tps": 544.3,
+        "vram_peak_mb": 2868.0,
+        "vram_avg_mb": 2095.0,
+        "gpu_util_peak_pct": 85.0,
+        "gpu_util_avg_pct": 36.7,
+        "power_peak_w": 125.74,
+        "temp_peak_c": 54.0,
+        "samples": 14,
+        "answer": "MEMÓRIA RECUPERADA:\n- [A5] Quando ocorrer o alarme E47 no Projeto Atlas, verificar primeiro o nível do reservatório de óleo e depois o sensor de pressão P3 ... (truncated)\nO Projeto Atlas mostrou alarme E47, que indica pressão baixa no circuito de lubrificação. Devem verificar primeiro o nível do reservatório de óleo."
+      }
+    }
+  ]
+}

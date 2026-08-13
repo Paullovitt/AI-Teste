@@ -1,0 +1,67 @@
+﻿RELATÓRIO FINAL - OTIMIZAÇÃO DE RAM/PERFORMANCE DA MEMÓRIA DIMENSIONAL
+Data: 2026-08-13
+Conjunto: 100.000 memórias sintéticas determinísticas
+
+1) VERSÃO INDEXADA ANTERIOR (comparação justa em processo isolado)
+- RAM adicional: 668,3 MB
+- Build: 10,432 s
+- Busca exata média: 12,128 ms
+- Acerto: 100%
+
+2) COMPACTA V1
+- RAM adicional: 112,5 MB
+- Build: 7,916 s
+- Busca exata média: 0,089 ms
+- Acerto: 100%
+
+3) ULTRACOMPACTA V2
+- RAM adicional: 85,3 MB
+- Build: 8,350 s
+- Busca exata média: 0,1325 ms
+- Busca associativa (sem nome exato; fluido+horas): 1,1838 ms
+- Acerto associativo top-1: 100/100
+- word_info em nó muito conectado: 25,39 ms
+
+4) ULTRACOMPACTA V3 / V3 FAST (versão final do teste)
+- RAM adicional observada: ~38,4 a 42,3 MB
+- RAM total do processo após build: ~54 MB no ensaio V3
+- Pico durante construção: ~181-184 MB total (~166-168 MB acima da linha de base)
+- Build: ~8,6 s
+- Vocabulário: 203.773 dimensões
+- Arestas direcionadas: 407.517
+- Postings: 3.300.000 IDs compactos
+- Docstore de 100 mil textos+IDs: 21,36 MB
+- Blob de vocabulário: 1,16 MB
+- Busca exata microbenchmark: ~0,19-0,21 ms
+- Busca associativa: ~1,18-1,27 ms
+- Acerto exato: 100%
+- Acerto associativo top-1: 100/100
+- Consulta de grafo em nó extremamente conectado: ~23,2 ms
+
+GANHOS VERSÃO FINAL vs INDEXADA ANTERIOR
+- RAM: ~668 MB -> ~42 MB, redução aproximada de 93,7% (~15,8x menos)
+- Busca exata: ~12,13 ms -> ~0,19 ms (~64x mais rápida)
+- Build: ~10,43 s -> ~8,63 s (~17% mais rápido)
+- Precisão preservada em 100% nos testes realizados
+
+VALIDAÇÃO COM QWEN3 1.7B
+Consultas nas memórias 1, 50.000 e 100.000:
+- 3/3 respostas corretas
+- Recuperação observada antes da geração: 0,38 a 0,46 ms
+- Geração: 117,3 a 129,8 tokens/s
+- Tempo total do LLM: ~2,39 a 2,41 s
+- VRAM pico observado: 4.127 MB
+
+ARQUITETURA FINAL
+- Textos/IDs: docstore binário em disco
+- Vocabulário textual: blob UTF-8 mapeado + offsets
+- Lookup de dimensões: IDs ordenados + pesquisa binária
+- Postings: arrays contíguos de inteiros
+- Frequências: arrays compactos
+- Arestas A->B: chaves/contagens inteiras compactadas
+- Antes/depois: índices ordenados por direção
+- Recorrência: bytearray
+- LLM recebe apenas memórias recuperadas
+
+OBSERVAÇÃO
+O maior consumo restante durante o uso normal já não é a memória dimensional. O pico maior ocorre na fase única de construção, porque temporariamente existem dicionários de vocabulário/arestas antes da compactação. Esse pico pode ser reduzido em outra etapa usando construção externa/mmap/SQLite temporário ou merge-sort em disco.

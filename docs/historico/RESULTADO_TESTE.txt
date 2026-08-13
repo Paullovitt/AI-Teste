@@ -1,0 +1,16 @@
+﻿Modelo: Qwen3 1.7B GGUF Q4_K_M
+Arquivo: Qwen3-1.7B-Q4_K_M.gguf
+Executor: llama.cpp b10375 (Vulkan)
+GPU detectada: NVIDIA GeForce GTX 1660 SUPER 6 GB
+RAM detectada: ~15 GB
+CPU: Intel Core i7-10700F
+
+Teste 1:
+Pergunta: Explique em uma frase o que e uma arvore.
+Resposta: Uma arvore e um conjunto de nos organizados em uma estrutura hierarquica.
+Velocidade observada: 70.2 tokens/s
+
+Teste 2:
+Pergunta: 3 caixas x 12 parafusos, usando 7, quantos sobram?
+Resposta: 29 parafusos.
+Velocidade observada: 126.0 tokens/s

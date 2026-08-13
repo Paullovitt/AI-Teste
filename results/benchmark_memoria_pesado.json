@@ -1,0 +1,351 @@
+{
+  "dataset": {
+    "memory_records": 250,
+    "dimensions": 1272,
+    "directed_edges": 2624,
+    "full_history_chars": 56749,
+    "memory_file_bytes": 644663
+  },
+  "summary": {
+    "standard_full_context": {
+      "cases": 5,
+      "all_correct_cases": 0,
+      "field_accuracy_pct": 0.0,
+      "avg_prompt_chars": 57076,
+      "avg_retrieval_ms": 0.0,
+      "avg_elapsed_s": 1.909,
+      "avg_generation_tps": 0.0,
+      "avg_prompt_tps": 0.0,
+      "avg_vram_peak_mb": 4367.0,
+      "max_vram_peak_mb": 4367.0,
+      "avg_gpu_peak_pct": 28.2,
+      "avg_power_peak_w": 55.0
+    },
+    "dimensional_retrieval": {
+      "cases": 5,
+      "all_correct_cases": 5,
+      "field_accuracy_pct": 100.0,
+      "avg_prompt_chars": 1067.8,
+      "avg_retrieval_ms": 46.1194,
+      "avg_elapsed_s": 2.727,
+      "avg_generation_tps": 113.5,
+      "avg_prompt_tps": 617.26,
+      "avg_vram_peak_mb": 3012.0,
+      "max_vram_peak_mb": 3018.0,
+      "avg_gpu_peak_pct": 71.6,
+      "avg_power_peak_w": 110.3
+    }
+  },
+  "results": [
+    {
+      "mode": "standard_full_context",
+      "case": 1,
+      "query": "Na mÃ¡quina NEBULA-003, informe exatamente: cÃ³digo de calibraÃ§Ã£o, intervalo de troca do filtro em horas e fluido especificado.",
+      "answer": "HISTÃ“RICO COMPLETO DA CONVERSA:\n- [R001] Na mÃ¡quina NEBULA-001, o cÃ³digo de calibraÃ§Ã£o Ã© ZX-1974; a troca do filtro deve ocorrer a cada 147 horas; o fluido especificado Ã© FluxPro-B11; o alarme E117 indica pressÃ£o abaixo de 31 bar no circuito auxiliar.\n- [R002] Na mÃ¡quina NEBULA-002, o cÃ³digo de calibraÃ ... (truncated)\nError: request (23629 tokens) exceeds the available context size (16384 tokens), try increasing it",
+      "check": {
+        "correct_fields": 0,
+        "total_fields": 3,
+        "all_correct": false,
+        "expected": [
+          "ZX-2120",
+          "221",
+          "FluxPro-D33"
+        ]
+      },
+      "prompt_chars": 57076,
+      "retrieval_ms": 0.0,
+      "elapsed_s": 2.053,
+      "generation_tps": 0.0,
+      "prompt_tps": 0.0,
+      "vram_peak_mb": 4367.0,
+      "gpu_util_peak_pct": 20.0,
+      "power_peak_w": 48.63
+    },
+    {
+      "mode": "standard_full_context",
+      "case": 2,
+      "query": "Na mÃ¡quina NEBULA-057, informe exatamente: cÃ³digo de calibraÃ§Ã£o, intervalo de troca do filtro em horas e fluido especificado.",
+      "answer": "HISTÃ“RICO COMPLETO DA CONVERSA:\n- [R001] Na mÃ¡quina NEBULA-001, o cÃ³digo de calibraÃ§Ã£o Ã© ZX-1974; a troca do filtro deve ocorrer a cada 147 horas; o fluido especificado Ã© FluxPro-B11; o alarme E117 indica pressÃ£o abaixo de 31 bar no circuito auxiliar.\n- [R002] Na mÃ¡quina NEBULA-002, o cÃ³digo de calibraÃ ... (truncated)\nError: request (23629 tokens) exceeds the available context size (16384 tokens), try increasing it",
+      "check": {
+        "correct_fields": 0,
+        "total_fields": 3,
+        "all_correct": false,
+        "expected": [
+          "ZX-6062",
+          "149",
+          "FluxPro-F45"
+        ]
+      },
+      "prompt_chars": 57076,
+      "retrieval_ms": 0.0,
+      "elapsed_s": 1.854,
+      "generation_tps": 0.0,
+      "prompt_tps": 0.0,
+      "vram_peak_mb": 4367.0,
+      "gpu_util_peak_pct": 32.0,
+      "power_peak_w": 59.24
+    },
+    {
+      "mode": "standard_full_context",
+      "case": 3,
+      "query": "Na mÃ¡quina NEBULA-121, informe exatamente: cÃ³digo de calibraÃ§Ã£o, intervalo de troca do filtro em horas e fluido especificado.",
+      "answer": "HISTÃ“RICO COMPLETO DA CONVERSA:\n- [R001] Na mÃ¡quina NEBULA-001, o cÃ³digo de calibraÃ§Ã£o Ã© ZX-1974; a troca do filtro deve ocorrer a cada 147 horas; o fluido especificado Ã© FluxPro-B11; o alarme E117 indica pressÃ£o abaixo de 31 bar no circuito auxiliar.\n- [R002] Na mÃ¡quina NEBULA-002, o cÃ³digo de calibraÃ ... (truncated)\nError: request (23629 tokens) exceeds the available context size (16384 tokens), try increasing it",
+      "check": {
+        "correct_fields": 0,
+        "total_fields": 3,
+        "all_correct": false,
+        "expected": [
+          "ZX-0734",
+          "447",
+          "FluxPro-R70"
+        ]
+      },
+      "prompt_chars": 57076,
+      "retrieval_ms": 0.0,
+      "elapsed_s": 1.913,
+      "generation_tps": 0.0,
+      "prompt_tps": 0.0,
+      "vram_peak_mb": 4367.0,
+      "gpu_util_peak_pct": 30.0,
+      "power_peak_w": 59.32
+    },
+    {
+      "mode": "standard_full_context",
+      "case": 4,
+      "query": "Na mÃ¡quina NEBULA-188, informe exatamente: cÃ³digo de calibraÃ§Ã£o, intervalo de troca do filtro em horas e fluido especificado.",
+      "answer": "HISTÃ“RICO COMPLETO DA CONVERSA:\n- [R001] Na mÃ¡quina NEBULA-001, o cÃ³digo de calibraÃ§Ã£o Ã© ZX-1974; a troca do filtro deve ocorrer a cada 147 horas; o fluido especificado Ã© FluxPro-B11; o alarme E117 indica pressÃ£o abaixo de 31 bar no circuito auxiliar.\n- [R002] Na mÃ¡quina NEBULA-002, o cÃ³digo de calibraÃ ... (truncated)\nError: request (23629 tokens) exceeds the available context size (16384 tokens), try increasing it",
+      "check": {
+        "correct_fields": 0,
+        "total_fields": 3,
+        "all_correct": false,
+        "expected": [
+          "ZX-5625",
+          "166",
+          "FluxPro-G31"
+        ]
+      },
+      "prompt_chars": 57076,
+      "retrieval_ms": 0.0,
+      "elapsed_s": 1.852,
+      "generation_tps": 0.0,
+      "prompt_tps": 0.0,
+      "vram_peak_mb": 4367.0,
+      "gpu_util_peak_pct": 28.0,
+      "power_peak_w": 49.13
+    },
+    {
+      "mode": "standard_full_context",
+      "case": 5,
+      "query": "Na mÃ¡quina NEBULA-247, informe exatamente: cÃ³digo de calibraÃ§Ã£o, intervalo de troca do filtro em horas e fluido especificado.",
+      "answer": "HISTÃ“RICO COMPLETO DA CONVERSA:\n- [R001] Na mÃ¡quina NEBULA-001, o cÃ³digo de calibraÃ§Ã£o Ã© ZX-1974; a troca do filtro deve ocorrer a cada 147 horas; o fluido especificado Ã© FluxPro-B11; o alarme E117 indica pressÃ£o abaixo de 31 bar no circuito auxiliar.\n- [R002] Na mÃ¡quina NEBULA-002, o cÃ³digo de calibraÃ ... (truncated)\nError: request (23629 tokens) exceeds the available context size (16384 tokens), try increasing it",
+      "check": {
+        "correct_fields": 0,
+        "total_fields": 3,
+        "all_correct": false,
+        "expected": [
+          "ZX-9932",
+          "279",
+          "FluxPro-N01"
+        ]
+      },
+      "prompt_chars": 57076,
+      "retrieval_ms": 0.0,
+      "elapsed_s": 1.872,
+      "generation_tps": 0.0,
+      "prompt_tps": 0.0,
+      "vram_peak_mb": 4367.0,
+      "gpu_util_peak_pct": 31.0,
+      "power_peak_w": 58.59
+    },
+    {
+      "mode": "dimensional_retrieval",
+      "case": 1,
+      "query": "Na mÃ¡quina NEBULA-003, informe exatamente: cÃ³digo de calibraÃ§Ã£o, intervalo de troca do filtro em horas e fluido especificado.",
+      "answer": "MEMÃ“RIA RECUPERADA:\n- [R003] Na mÃ¡quina NEBULA-003, o cÃ³digo de calibraÃ§Ã£o Ã© ZX-2120; a troca do filtro deve ocorrer a cada 221 horas; o fluido especificado Ã© FluxPro-D33; o alarme E151 indica pressÃ£o abaixo de 57 bar no circuito auxiliar. (score=0.5019)\n- [R151] Na mÃ¡quina ... (truncated)\nZX-2120; 221; FluxPro-D33",
+      "check": {
+        "correct_fields": 3,
+        "total_fields": 3,
+        "all_correct": true,
+        "expected": [
+          "ZX-2120",
+          "221",
+          "FluxPro-D33"
+        ]
+      },
+      "hits": [
+        {
+          "id": "R003",
+          "score": 0.5019
+        },
+        {
+          "id": "R151",
+          "score": 0.2778
+        },
+        {
+          "id": "R190",
+          "score": 0.2778
+        }
+      ],
+      "prompt_chars": 1068,
+      "retrieval_ms": 45.7885,
+      "elapsed_s": 2.734,
+      "generation_tps": 110.3,
+      "prompt_tps": 622.1,
+      "vram_peak_mb": 3009.0,
+      "gpu_util_peak_pct": 62.0,
+      "power_peak_w": 111.9
+    },
+    {
+      "mode": "dimensional_retrieval",
+      "case": 2,
+      "query": "Na mÃ¡quina NEBULA-057, informe exatamente: cÃ³digo de calibraÃ§Ã£o, intervalo de troca do filtro em horas e fluido especificado.",
+      "answer": "MEMÃ“RIA RECUPERADA:\n- [R057] Na mÃ¡quina NEBULA-057, o cÃ³digo de calibraÃ§Ã£o Ã© ZX-6062; a troca do filtro deve ocorrer a cada 149 horas; o fluido especificado Ã© FluxPro-F45; o alarme E269 indica pressÃ£o abaixo de 54 bar no circuito auxiliar. (score=0.5019)\n- [R151] Na mÃ¡quina ... (truncated)\nZX-6062; 149; FluxPro-F45",
+      "check": {
+        "correct_fields": 3,
+        "total_fields": 3,
+        "all_correct": true,
+        "expected": [
+          "ZX-6062",
+          "149",
+          "FluxPro-F45"
+        ]
+      },
+      "hits": [
+        {
+          "id": "R057",
+          "score": 0.5019
+        },
+        {
+          "id": "R151",
+          "score": 0.2778
+        },
+        {
+          "id": "R190",
+          "score": 0.2778
+        }
+      ],
+      "prompt_chars": 1068,
+      "retrieval_ms": 45.1793,
+      "elapsed_s": 2.53,
+      "generation_tps": 114.4,
+      "prompt_tps": 647.6,
+      "vram_peak_mb": 3009.0,
+      "gpu_util_peak_pct": 81.0,
+      "power_peak_w": 105.22
+    },
+    {
+      "mode": "dimensional_retrieval",
+      "case": 3,
+      "query": "Na mÃ¡quina NEBULA-121, informe exatamente: cÃ³digo de calibraÃ§Ã£o, intervalo de troca do filtro em horas e fluido especificado.",
+      "answer": "MEMÃ“RIA RECUPERADA:\n- [R121] Na mÃ¡quina NEBULA-121, o cÃ³digo de calibraÃ§Ã£o Ã© ZX-0734; a troca do filtro deve ocorrer a cada 447 horas; o fluido especificado Ã© FluxPro-R70; o alarme E557 indica pressÃ£o abaixo de 40 bar no circuito auxiliar. (score=0.4971)\n- [R151] Na mÃ¡quina ... (truncated)\nZX-0734; 447; FluxPro-R70",
+      "check": {
+        "correct_fields": 3,
+        "total_fields": 3,
+        "all_correct": true,
+        "expected": [
+          "ZX-0734",
+          "447",
+          "FluxPro-R70"
+        ]
+      },
+      "hits": [
+        {
+          "id": "R121",
+          "score": 0.4971
+        },
+        {
+          "id": "R151",
+          "score": 0.2778
+        },
+        {
+          "id": "R190",
+          "score": 0.2778
+        }
+      ],
+      "prompt_chars": 1068,
+      "retrieval_ms": 45.5336,
+      "elapsed_s": 2.736,
+      "generation_tps": 115.1,
+      "prompt_tps": 617.6,
+      "vram_peak_mb": 3009.0,
+      "gpu_util_peak_pct": 81.0,
+      "power_peak_w": 97.73
+    },
+    {
+      "mode": "dimensional_retrieval",
+      "case": 4,
+      "query": "Na mÃ¡quina NEBULA-188, informe exatamente: cÃ³digo de calibraÃ§Ã£o, intervalo de troca do filtro em horas e fluido especificado.",
+      "answer": "MEMÃ“RIA RECUPERADA:\n- [R114] Na mÃ¡quina NEBULA-114, o cÃ³digo de calibraÃ§Ã£o Ã© ZX-0223; a troca do filtro deve ocorrer a cada 188 horas; o fluido especificado Ã© FluxPro-K90; o alarme E438 indica pressÃ£o abaixo de 43 bar no circuito auxiliar. (score=0.4916)\n- [R188] Na mÃ¡quina ... (truncated)\nZX-5625; 166; FluxPro-G31",
+      "check": {
+        "correct_fields": 3,
+        "total_fields": 3,
+        "all_correct": true,
+        "expected": [
+          "ZX-5625",
+          "166",
+          "FluxPro-G31"
+        ]
+      },
+      "hits": [
+        {
+          "id": "R114",
+          "score": 0.4916
+        },
+        {
+          "id": "R188",
+          "score": 0.4916
+        },
+        {
+          "id": "R151",
+          "score": 0.2863
+        }
+      ],
+      "prompt_chars": 1068,
+      "retrieval_ms": 45.1171,
+      "elapsed_s": 2.851,
+      "generation_tps": 113.6,
+      "prompt_tps": 590.4,
+      "vram_peak_mb": 3018.0,
+      "gpu_util_peak_pct": 71.0,
+      "power_peak_w": 119.04
+    },
+    {
+      "mode": "dimensional_retrieval",
+      "case": 5,
+      "query": "Na mÃ¡quina NEBULA-247, informe exatamente: cÃ³digo de calibraÃ§Ã£o, intervalo de troca do filtro em horas e fluido especificado.",
+      "answer": "MEMÃ“RIA RECUPERADA:\n- [R247] Na mÃ¡quina NEBULA-247, o cÃ³digo de calibraÃ§Ã£o Ã© ZX-9932; a troca do filtro deve ocorrer a cada 279 horas; o fluido especificado Ã© FluxPro-N01; o alarme E299 indica pressÃ£o abaixo de 33 bar no circuito auxiliar. (score=0.489)\n- [R041] Na mÃ¡quina  ... (truncated)\nZX-9932; 279; FluxPro-N01",
+      "check": {
+        "correct_fields": 3,
+        "total_fields": 3,
+        "all_correct": true,
+        "expected": [
+          "ZX-9932",
+          "279",
+          "FluxPro-N01"
+        ]
+      },
+      "hits": [
+        {
+          "id": "R247",
+          "score": 0.489
+        },
+        {
+          "id": "R041",
+          "score": 0.4881
+        },
+        {
+          "id": "R151",
+          "score": 0.2863
+        }
+      ],
+      "prompt_chars": 1067,
+      "retrieval_ms": 48.9787,
+      "elapsed_s": 2.786,
+      "generation_tps": 114.1,
+      "prompt_tps": 608.6,
+      "vram_peak_mb": 3015.0,
+      "gpu_util_peak_pct": 63.0,
+      "power_peak_w": 117.72
+    }
+  ]
+}

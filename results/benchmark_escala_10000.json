@@ -1,0 +1,248 @@
+{
+  "n": 10000,
+  "dimensions": 23773,
+  "directed_edges": 47517,
+  "history_chars": 2119527,
+  "approx_tokens_range": [
+    529882,
+    706509
+  ],
+  "generation_records_s": 0.025,
+  "fit_s": 0.9,
+  "save_facts_s": 0.055,
+  "facts_disk_bytes": 2589527,
+  "facts_disk_mb": 2.47,
+  "rss_before_mb": 15.4,
+  "rss_records_mb": 26.1,
+  "rss_after_fit_mb": 87.8,
+  "rss_delta_fit_mb": 72.4,
+  "search_top1_accuracy_pct": 100.0,
+  "search_ms_avg": 1355.252,
+  "search_ms_p50": 1359.238,
+  "search_ms_max": 1378.03,
+  "searches": [
+    {
+      "i": 1,
+      "query": "Na máquina NEBULA-000001, qual é o código de calibração, o intervalo de troca do filtro e o fluido especificado?",
+      "ms": 1321.502,
+      "top1_ok": true,
+      "top_ids": [
+        "R000001",
+        "R002528",
+        "R002537"
+      ],
+      "top_scores": [
+        0.548,
+        0.2532,
+        0.2532
+      ]
+    },
+    {
+      "i": 1000,
+      "query": "Na máquina NEBULA-001000, qual é o código de calibração, o intervalo de troca do filtro e o fluido especificado?",
+      "ms": 1337.677,
+      "top1_ok": true,
+      "top_ids": [
+        "R001000",
+        "R002528",
+        "R002537"
+      ],
+      "top_scores": [
+        0.548,
+        0.2532,
+        0.2532
+      ]
+    },
+    {
+      "i": 2500,
+      "query": "Na máquina NEBULA-002500, qual é o código de calibração, o intervalo de troca do filtro e o fluido especificado?",
+      "ms": 1333.897,
+      "top1_ok": true,
+      "top_ids": [
+        "R002500",
+        "R000008",
+        "R000017"
+      ],
+      "top_scores": [
+        0.5709,
+        0.2539,
+        0.2539
+      ]
+    },
+    {
+      "i": 4920,
+      "query": "Na máquina NEBULA-004920, qual é o código de calibração, o intervalo de troca do filtro e o fluido especificado?",
+      "ms": 1367.192,
+      "top1_ok": true,
+      "top_ids": [
+        "R004920",
+        "R000008",
+        "R000017"
+      ],
+      "top_scores": [
+        0.5706,
+        0.2538,
+        0.2538
+      ]
+    },
+    {
+      "i": 5000,
+      "query": "Na máquina NEBULA-005000, qual é o código de calibração, o intervalo de troca do filtro e o fluido especificado?",
+      "ms": 1355.16,
+      "top1_ok": true,
+      "top_ids": [
+        "R005000",
+        "R000008",
+        "R000017"
+      ],
+      "top_scores": [
+        0.5653,
+        0.2537,
+        0.2537
+      ]
+    },
+    {
+      "i": 7432,
+      "query": "Na máquina NEBULA-007432, qual é o código de calibração, o intervalo de troca do filtro e o fluido especificado?",
+      "ms": 1377.025,
+      "top1_ok": true,
+      "top_ids": [
+        "R007432",
+        "R000008",
+        "R000017"
+      ],
+      "top_scores": [
+        0.5733,
+        0.2539,
+        0.2539
+      ]
+    },
+    {
+      "i": 7500,
+      "query": "Na máquina NEBULA-007500, qual é o código de calibração, o intervalo de troca do filtro e o fluido especificado?",
+      "ms": 1378.03,
+      "top1_ok": true,
+      "top_ids": [
+        "R007500",
+        "R000008",
+        "R000017"
+      ],
+      "top_scores": [
+        0.5574,
+        0.2535,
+        0.2535
+      ]
+    },
+    {
+      "i": 9000,
+      "query": "Na máquina NEBULA-009000, qual é o código de calibração, o intervalo de troca do filtro e o fluido especificado?",
+      "ms": 1364.529,
+      "top1_ok": true,
+      "top_ids": [
+        "R009000",
+        "R000008",
+        "R000017"
+      ],
+      "top_scores": [
+        0.5386,
+        0.2529,
+        0.2529
+      ]
+    },
+    {
+      "i": 9084,
+      "query": "Na máquina NEBULA-009084, qual é o código de calibração, o intervalo de troca do filtro e o fluido especificado?",
+      "ms": 1363.315,
+      "top1_ok": true,
+      "top_ids": [
+        "R009084",
+        "R000008",
+        "R000017"
+      ],
+      "top_scores": [
+        0.5597,
+        0.2535,
+        0.2535
+      ]
+    },
+    {
+      "i": 10000,
+      "query": "Na máquina NEBULA-010000, qual é o código de calibração, o intervalo de troca do filtro e o fluido especificado?",
+      "ms": 1354.196,
+      "top1_ok": true,
+      "top_ids": [
+        "R010000",
+        "R002528",
+        "R002537"
+      ],
+      "top_scores": [
+        0.5481,
+        0.2532,
+        0.2532
+      ]
+    }
+  ],
+  "llm_tests": [
+    {
+      "i": 1,
+      "retrieval_ms": 1583.959,
+      "answer": "MEMÓRIA RECUPERADA:\n- Na máquina NEBULA-000001, o código de calibração é ZX-212648; a troca do filtro ocorre a cada 117 horas; o fluido especificado é FluxPro-B13; o alarme E101 indica pressão abaixo de 37 bar no circuito auxiliar.\n- Na máquina NEBULA-005606, o código de calibração é ZX-498643; a troca do filtro ocorre a cada 370  ... (truncated)\nCódigo de calibração: ZX-212648; intervalo de troca do filtro: 117 horas; fluido especificado: FluxPro-B13.",
+      "expected": [
+        "ZX-212648",
+        "117",
+        "FluxPro-B13"
+      ],
+      "field_ok": [
+        true,
+        true,
+        true
+      ],
+      "all_correct": true,
+      "elapsed_s": 2.693,
+      "generation_tps": 109.2,
+      "prompt_tps": 577.8,
+      "vram_peak_mb": 3889.0
+    },
+    {
+      "i": 5000,
+      "retrieval_ms": 1587.494,
+      "answer": "MEMÓRIA RECUPERADA:\n- Na máquina NEBULA-005000, o código de calibração é ZX-199729; a troca do filtro ocorre a cada 261 horas; o fluido especificado é FluxPro-I10; o alarme E300 indica pressão abaixo de 54 bar no circuito auxiliar.\n- Na máquina NEBULA-000008, o código de calibração é ZX-268081; a troca do filtro ocorre a cada 376  ... (truncated)\nCódigo de calibração: ZX-199729; intervalo de troca do filtro: 261 horas; fluido especificado: FluxPro-I10.",
+      "expected": [
+        "ZX-199729",
+        "261",
+        "FluxPro-I10"
+      ],
+      "field_ok": [
+        true,
+        true,
+        true
+      ],
+      "all_correct": true,
+      "elapsed_s": 2.716,
+      "generation_tps": 106.7,
+      "prompt_tps": 535.1,
+      "vram_peak_mb": 3905.0
+    },
+    {
+      "i": 10000,
+      "retrieval_ms": 1582.012,
+      "answer": "MEMÓRIA RECUPERADA:\n- Na máquina NEBULA-010000, o código de calibração é ZX-194729; a troca do filtro ocorre a cada 442 horas; o fluido especificado é FluxPro-Q20; o alarme E500 indica pressão abaixo de 37 bar no circuito auxiliar.\n- Na máquina NEBULA-005606, o código de calibração é ZX-498643; a troca do filtro ocorre a cada 370  ... (truncated)\nCódigo de calibração: ZX-194729; intervalo de troca do filtro: 442 horas; fluido especificado: FluxPro-Q20.",
+      "expected": [
+        "ZX-194729",
+        "442",
+        "FluxPro-Q20"
+      ],
+      "field_ok": [
+        true,
+        true,
+        true
+      ],
+      "all_correct": true,
+      "elapsed_s": 2.828,
+      "generation_tps": 110.8,
+      "prompt_tps": 564.1,
+      "vram_peak_mb": 3897.0
+    }
+  ],
+  "llm_accuracy_pct": 100.0
+}

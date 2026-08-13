@@ -1,0 +1,94 @@
+{
+  "n": 100000,
+  "dimensions": 203773,
+  "directed_edges": 407517,
+  "history_chars": 21195251,
+  "approx_tokens_range": [
+    5298813,
+    7065084
+  ],
+  "generation_records_s": 0.25,
+  "fit_s": 9.105,
+  "save_facts_s": 0.516,
+  "facts_disk_mb": 24.696,
+  "rss_before_mb": 15.9,
+  "rss_records_mb": 123.9,
+  "rss_after_fit_mb": 717.0,
+  "rss_delta_fit_mb": 701.1,
+  "search_top1_accuracy_pct": 100.0,
+  "search_ms_avg": 14992.045,
+  "search_ms_max": 15002.422,
+  "searches": [
+    {
+      "i": 1,
+      "ms": 14984.655,
+      "top1_ok": true,
+      "top_ids": [
+        "R000001",
+        "R000008",
+        "R000017"
+      ]
+    },
+    {
+      "i": 50000,
+      "ms": 14989.058,
+      "top1_ok": true,
+      "top_ids": [
+        "R050000",
+        "R000008",
+        "R000017"
+      ]
+    },
+    {
+      "i": 100000,
+      "ms": 15002.422,
+      "top1_ok": true,
+      "top_ids": [
+        "R100000",
+        "R000008",
+        "R000017"
+      ]
+    }
+  ],
+  "llm_tests": [
+    {
+      "i": 1,
+      "retrieval_ms": 17546.787,
+      "answer": "MEMÓRIA RECUPERADA:\n- Na máquina NEBULA-000001, o código de calibração é ZX-212648; a troca do filtro ocorre a cada 117 horas; o fluido especificado é FluxPro-B13; o alarme E101 indica pressão abaixo de 37 bar no circuito auxiliar.\n- Na máquina NEBULA-000008, o código de calibração é ZX-268081; a troca do filtro ocorre a cada 376  ... (truncated)\nCódigo de calibração: ZX-212648; intervalo de troca do filtro: 117 horas; fluido especificado: FluxPro-B13.",
+      "expected": [
+        "ZX-212648",
+        "117",
+        "FluxPro-B13"
+      ],
+      "field_ok": [
+        true,
+        true,
+        true
+      ],
+      "all_correct": true,
+      "elapsed_s": 2.55,
+      "generation_tps": 123.8,
+      "vram_peak_mb": 4035.0
+    },
+    {
+      "i": 100000,
+      "retrieval_ms": 17698.105,
+      "answer": "MEMÓRIA RECUPERADA:\n- Na máquina NEBULA-100000, o código de calibração é ZX-104729; a troca do filtro ocorre a cada 332 horas; o fluido especificado é FluxPro-E06; o alarme E100 indica pressão abaixo de 37 bar no circuito auxiliar.\n- Na máquina NEBULA-000008, o código de calibração é ZX-268081; a troca do filtro ocorre a cada 376  ... (truncated)\nCódigo de calibração: ZX-104729; intervalo de troca do filtro: 332 horas; fluido especificado: FluxPro-E06.",
+      "expected": [
+        "ZX-104729",
+        "332",
+        "FluxPro-E06"
+      ],
+      "field_ok": [
+        true,
+        true,
+        true
+      ],
+      "all_correct": true,
+      "elapsed_s": 2.606,
+      "generation_tps": 127.6,
+      "vram_peak_mb": 3989.0
+    }
+  ],
+  "llm_accuracy_pct": 100.0
+}

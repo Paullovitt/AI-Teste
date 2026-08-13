@@ -1,0 +1,74 @@
+TESTE PESADO — MEMÓRIA PADRÃO vs MEMÓRIA DIMENSIONAL
+=====================================================
+
+Modelo: Qwen3 1.7B Q4_K_M / llama.cpp Vulkan / GTX 1660 SUPER 6 GB
+
+COMO FOI COMPARADO
+- Memória padrão: todo o histórico é colocado no contexto do LLM em cada pergunta.
+- Memória dimensional: histórico fica fora do LLM; busca vetorial esparsa + relações direcionadas + recorrência recupera top-3 memórias relevantes.
+- Mesmas informações privadas sintéticas e mesmas perguntas nos dois modos.
+
+TESTE PESADO VÁLIDO — 150 MEMÓRIAS, 5 PERGUNTAS
+------------------------------------------------
+Memórias: 150
+Dimensões esparsas: 815
+Arestas direcionadas: 1.624
+Histórico bruto: 34.049 caracteres
+Arquivo da memória dimensional (JSON de teste): 386.306 bytes
+
+MEMÓRIA PADRÃO / HISTÓRICO COMPLETO
+- Acerto completo: 4/5 casos
+- Acerto por campos: 86,7%
+- Prompt médio: 34.376 caracteres
+- Tempo médio por pergunta: 32,412 s
+- Geração média: 64,30 tokens/s
+- Processamento do prompt: 485,68 tokens/s
+- VRAM pico média: 4.344 MB
+- VRAM pico máxima: 4.349 MB
+- GPU pico média: 95,8%
+- Potência pico média: 122,9 W
+- Tempo total das 5 consultas: 162,059 s
+
+No caso que falhou (NEBULA-075), o modelo acertou 125 horas, mas misturou o código e o fluido com valores incorretos.
+Esperado: ZX-7376 / 125 horas / FluxPro-X49
+Respondido: ZX-5916 / 125 horas / FluxPro-D23
+
+MEMÓRIA DIMENSIONAL / TOP-3 RECUPERADOS
+- Acerto completo: 5/5 casos
+- Acerto por campos: 100,0%
+- Prompt médio: 1.068 caracteres
+- Busca da memória: 27,3743 ms em média
+- Tempo médio por pergunta: 2,765 s
+- Geração média: 112,96 tokens/s
+- Processamento do prompt: 613,94 tokens/s
+- VRAM pico média/máxima: 2.983 MB
+- GPU pico média: 78,8%
+- Potência pico média: 112,5 W
+- Tempo total das 5 consultas: 13,826 s
+
+DIFERENÇA OBSERVADA
+- Prompt 96,89% menor
+- Tempo médio 91,47% menor
+- 1.361 MB menos VRAM de pico em média (31,33% menos)
+- Geração 75,68% mais rápida
+- Acerto factual: 86,7% -> 100,0%
+
+TESTE DE ESTRESSE — 250 MEMÓRIAS
+---------------------------------
+O histórico padrão gerou uma requisição de 20.529 tokens.
+Janela configurada: 16.384 tokens.
+Resultado do llama.cpp: request exceeds the available context size.
+Ou seja, a memória padrão não conseguiu executar a consulta nesse tamanho com contexto 16K.
+
+A memória dimensional, no mesmo conjunto de 250 memórias:
+- Acerto completo: 5/5
+- Acerto por campos: 100%
+- Busca: 46,1194 ms em média
+- Tempo: 2,727 s por pergunta
+- Geração: 113,5 tokens/s
+- VRAM pico média: 3.012 MB
+
+CONCLUSÃO
+Neste benchmark, a memória dimensional foi claramente melhor para memória de longo prazo: não precisou reenviar todo o histórico, usou menos VRAM, reduziu fortemente o tempo por consulta e manteve os fatos corretos. O teste de 250 memórias também mostrou uma vantagem estrutural: o histórico padrão atingiu o limite da janela de contexto, enquanto a memória externa continuou funcionando.
+
+Isso não substitui a memória de trabalho/KV cache que o Transformer usa dentro de uma única geração; substitui o mecanismo de histórico persistente de longo prazo usado entre perguntas.

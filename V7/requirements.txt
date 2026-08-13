@@ -1,3 +1,0 @@
-torch==2.11.0
-tokenizers==0.22.2
-pytest==9.0.2

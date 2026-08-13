@@ -1,0 +1,66 @@
+﻿RELATÓRIO - QWEN3 1.7B + MEMÓRIA DIMENSIONAL
+==============================================
+
+MODELO
+Qwen3 1.7B Q4_K_M (GGUF)
+GPU: GTX 1660 SUPER 6 GB
+Executor: llama.cpp Vulkan
+
+1) TESTE DE GERAÇÃO DE TEXTO
+Tempo total observado: 3,611 s
+Velocidade de prompt: 307,6 tokens/s
+Velocidade de geração: 128,2 tokens/s
+VRAM pico: 2.862 MB
+VRAM ociosa observada depois do teste: ~1.307 MB
+Uso adicional aproximado do modelo: ~1.555 MB
+GPU pico: 89%
+Potência pico: 124,78 W
+Temperatura pico: 54 C
+
+2) MEMÓRIA DIMENSIONAL IMPLEMENTADA
+Método: sem embeddings e sem outro modelo de IA.
+- cada palavra recebe uma dimensão discreta;
+- cada memória é um vetor esparso TF-IDF;
+- relações A -> B guardam recorrência direcionada;
+- frequência total de cada palavra é preservada;
+- recuperação combina similaridade por cosseno, relações de coocorrência e recorrência.
+
+Teste controlado: 10 fatos privados/sintéticos para permitir medir se o modelo realmente recupera informação que não estava nos pesos.
+Dimensões: 92
+Arestas direcionadas: 133
+Arquivo memoria_dimensional.json: ~21 KB
+
+3) COMPARAÇÃO - 3 PERGUNTAS
+Média sem memória:
+- geração: 129,37 tokens/s
+- VRAM pico: 2.868,0 MB
+- execução: 2,816 s
+
+Média com memória:
+- geração: 128,53 tokens/s
+- VRAM pico: 2.868,3 MB
+- execução: 2,515 s
+- busca da memória: 0,7166 ms
+
+Q1: intervalo de manutenção + fluido do Projeto Atlas
+Sem memória: disse não ter dados e ainda associou Atlas incorretamente a transporte público.
+Com memória: 180 horas + LubroMax V7 (correto conforme memória).
+
+Q2: procedimento após troca da correia do eixo X
+Sem memória: respondeu genericamente sobre alinhamento/tensão, sem os valores privados.
+Com memória: 85-95 Hz + homing dos eixos (correto conforme memória).
+
+Q3: alarme E47
+Sem memória: inventou relação com ar-condicionado.
+Com memória: pressão baixa no circuito de lubrificação; verificar primeiro nível do reservatório de óleo (correto conforme memória).
+
+CONCLUSÃO
+Neste teste, a memória dimensional externa praticamente não aumentou VRAM e adicionou menos de 1 ms de busca, mas eliminou as principais invenções do modelo nas informações privadas testadas.
+
+ARQUIVOS PRINCIPAIS
+benchmark_llm.py
+benchmark_geracao_final.json
+dimensional_memory.py
+memoria_dimensional.json
+test_memoria.py
+comparativo_memoria.json

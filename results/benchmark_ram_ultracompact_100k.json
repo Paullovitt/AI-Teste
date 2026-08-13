@@ -1,0 +1,146 @@
+{
+  "n": 100000,
+  "fit_s": 8.431,
+  "rss_before_mb": 16.0,
+  "rss_after_mb": 115.0,
+  "rss_delta_mb": 99.1,
+  "rss_peak_build_mb": 181.7,
+  "rss_peak_build_delta_mb": 165.7,
+  "dimensions": 203773,
+  "edges": 407517,
+  "postings_ints": 3300000,
+  "docstore_mb": 21.358,
+  "exact_accuracy_pct": 100.0,
+  "exact_search_ms_avg": 0.0879,
+  "assoc_top1_pct": 100,
+  "assoc_top5_pct": 100,
+  "assoc_search_ms_avg": 1.1217,
+  "word_info_ms": 36.6074,
+  "llm_accuracy_pct": 100.0,
+  "llm": [
+    {
+      "i": 1,
+      "retrieval_ms": 0.15560000247205608,
+      "correct": true,
+      "generation_tps": 118.0,
+      "elapsed_s": 5.954,
+      "vram_peak_mb": 4056.0,
+      "answer": "MEMÓRIA RECUPERADA:\n- Na máquina NEBULA-000001, o código de calibração é ZX-212648; a troca do filtro ocorre a cada 117 horas; o fluido especificado é FluxPro-B13; o alarme E101 indica pressão abaixo de 37 bar no circuito auxiliar.\n\nPERGUNTA:\nNa máquina NEBULA-000001, informe exatamente código, horas de troca do filtro e fluido.\nCódigo: ZX-212648; horas de troca: 117; fluido: FluxPro-B13."
+    },
+    {
+      "i": 50000,
+      "retrieval_ms": 0.12259999857633375,
+      "correct": true,
+      "generation_tps": 129.1,
+      "elapsed_s": 2.266,
+      "vram_peak_mb": 4051.0,
+      "answer": "MEMÓRIA RECUPERADA:\n- Na máquina NEBULA-050000, o código de calibração é ZX-154729; a troca do filtro ocorre a cada 206 horas; o fluido especificado é FluxPro-C03; o alarme E500 indica pressão abaixo de 54 bar no circuito auxiliar.\n\nPERGUNTA:\nNa máquina NEBULA-050000, informe exatamente código, horas de troca do filtro e fluido.\nCódigo: ZX-154729; horas de troca: 206; fluido: FluxPro-C03."
+    },
+    {
+      "i": 100000,
+      "retrieval_ms": 0.1260999997612089,
+      "correct": true,
+      "generation_tps": 130.0,
+      "elapsed_s": 2.267,
+      "vram_peak_mb": 4046.0,
+      "answer": "MEMÓRIA RECUPERADA:\n- Na máquina NEBULA-100000, o código de calibração é ZX-104729; a troca do filtro ocorre a cada 332 horas; o fluido especificado é FluxPro-E06; o alarme E100 indica pressão abaixo de 37 bar no circuito auxiliar.\n\nPERGUNTA:\nNa máquina NEBULA-100000, informe exatamente código, horas de troca do filtro e fluido.\nCódigo: ZX-104729; horas de troca: 332; fluido: FluxPro-E06."
+    }
+  ],
+  "word_info": {
+    "word": "nebula",
+    "dimension": 2,
+    "frequency": 499997,
+    "before": [
+      [
+        "maquina",
+        499997
+      ]
+    ],
+    "after": [
+      [
+        "000008",
+        9
+      ],
+      [
+        "000017",
+        9
+      ],
+      [
+        "000026",
+        9
+      ],
+      [
+        "000035",
+        9
+      ],
+      [
+        "000044",
+        9
+      ],
+      [
+        "000053",
+        9
+      ],
+      [
+        "000062",
+        9
+      ],
+      [
+        "000071",
+        9
+      ],
+      [
+        "000080",
+        9
+      ],
+      [
+        "000089",
+        9
+      ]
+    ]
+  },
+  "exact": [
+    {
+      "i": 1,
+      "avg_ms": 0.15520000046568125,
+      "min_ms": 0.12200000128359534,
+      "ok": true
+    },
+    {
+      "i": 10000,
+      "avg_ms": 0.0846571425167245,
+      "min_ms": 0.06809999831602909,
+      "ok": true
+    },
+    {
+      "i": 25000,
+      "avg_ms": 0.07405714287805105,
+      "min_ms": 0.06779999966965988,
+      "ok": true
+    },
+    {
+      "i": 50000,
+      "avg_ms": 0.0738000006614519,
+      "min_ms": 0.06779999966965988,
+      "ok": true
+    },
+    {
+      "i": 75000,
+      "avg_ms": 0.07428571396823307,
+      "min_ms": 0.06769999890821055,
+      "ok": true
+    },
+    {
+      "i": 90000,
+      "avg_ms": 0.07285714309546165,
+      "min_ms": 0.06630000279983506,
+      "ok": true
+    },
+    {
+      "i": 100000,
+      "avg_ms": 0.0802571433138967,
+      "min_ms": 0.07670000195503235,
+      "ok": true
+    }
+  ]
+}
