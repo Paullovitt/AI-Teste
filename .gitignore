@@ -19,3 +19,5 @@ Thumbs.db
 *.log
 tools/llama.cpp/
 tools/downloads/
+data/
+checkpoints/

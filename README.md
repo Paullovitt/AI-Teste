@@ -170,6 +170,13 @@ Foram consultados registros no início, meio e fim do conjunto de 100 mil memór
 - `models/` — modelos GGUF locais ignorados pelo Git.
 - `tools/llama.cpp/` — runtime CUDA local ignorado pelo Git.
 
+### Arquivos do experimento neural
+
+- `memory_transformer.py` — Transformer causal e adaptadores de cross-attention para a V3 Fast.
+- `prepare_portuguese_memory_dataset.py` — prepara Wikipedia-PT sem vazamento entre os splits.
+- `train_original_vs_v3_memory_transformer.py` — treina os dois modelos sob o mesmo controle.
+- `evaluate_memory_checkpoints.py` — avalia todo o teste e calcula o intervalo pareado.
+
 ## Principais classes e funções
 
 - `DimensionalMemoryFinal.fit(records)` — constrói o índice lexical, grafo de
@@ -181,6 +188,8 @@ Foram consultados registros no início, meio e fim do conjunto de 100 mil memór
 - `benchmark_llm.run(prompt, ...)` — executa o GGUF pelo `llama-cli` e coleta
   latência, throughput e métricas NVIDIA.
 - `DimensionalChat.ask(...)` — combina recuperação externa e geração single-turn.
+- `ByteTransformer.forward(tokens, memory_tokens)` — executa o decoder causal com memória V3 opcional.
+- `paired_loss_analysis(reference, candidate)` — compara NLL/PPL por exemplo e calcula o IC 95%.
 
 ## Instalação
 
@@ -299,6 +308,35 @@ e os dados brutos em
 
 Mais detalhes em [`docs/REPRODUCAO.md`](docs/REPRODUCAO.md).
 
+## Treino do Transformer — original vs V3 Fast integrada
+
+Este experimento treina do zero dois Transformers byte-level sobre uma amostra real em português do [`TucanoBR/wikipedia-PT`](https://huggingface.co/datasets/TucanoBR/wikipedia-PT), licenciada em CC-BY-SA-3.0. O modelo original e a variante V3 usam a mesma inicialização-base, seed, ordem de lotes, targets e 3.000 passos. A V3 indexa todo o passado de cada artigo, rejeita blocos futuros e injeta os dois trechos recuperados por cross-attention em três camadas.
+
+O original tem 9.998.720 parâmetros e a variante integrada tem 12.909.443. Essa escala permite treino real na RTX 3050 de 6 GB. O Qwen3 8B instalado continua destinado à inferência, pois o treinamento integral de 8B não cabe nessa GPU.
+
+Resultado final nos 1.360 exemplos de teste:
+
+| Métrica | Original | V3 integrada | Diferença V3 |
+|---|---:|---:|---:|
+| PPL por byte | 4,477302 | **4,464054** | **-0,2959%** |
+| Tempo de treino | 117,665 s | 158,410 s | +34,63% |
+| Tokens-alvo/s | 59.049 | 43.861 | -25,72% |
+| VRAM PyTorch pico | 468,313 MB | 590,615 MB | +26,12% |
+| VRAM NVIDIA pico | 1.600 MB | 1.732 MB | +8,25% |
+
+O IC 95% pareado da mudança total de PPL foi de -0,5047% a -0,0866%. Dentro do próprio modelo adaptado, memória correta melhorou a PPL em apenas 0,0782% contra memória desligada. Contra memória embaralhada, o intervalo cruzou zero. Portanto, houve ganho pequeno neste ensaio, mas ainda não há evidência forte de que a relevância da recuperação seja a causa principal; o custo de velocidade e VRAM é claro.
+
+Instalação e reprodução:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-training.txt
+.\.venv\Scripts\python.exe prepare_portuguese_memory_dataset.py --target-mb 8 --retrieval-scope document
+.\.venv\Scripts\python.exe train_original_vs_v3_memory_transformer.py --steps 3000 --batch-size 12 --eval-batch-size 16 --eval-batches 30 --eval-interval 500 --warmup-steps 200
+.\.venv\Scripts\python.exe evaluate_memory_checkpoints.py
+```
+
+O relatório está em [`docs/RELATORIO_TREINO_TRANSFORMER_ORIGINAL_VS_V3.md`](docs/RELATORIO_TREINO_TRANSFORMER_ORIGINAL_VS_V3.md) e os dados brutos em [`results/treino_transformer_original_vs_v3_latest.json`](results/treino_transformer_original_vs_v3_latest.json).
+
 ## Limitações importantes
 
 Os benchmarks de 10 mil e 100 mil memórias usam **dados sintéticos determinísticos**, com códigos e identificadores controlados. Isso é útil para medir escala, RAM, latência e capacidade de recuperar fatos sem ambiguidade, mas não deve ser interpretado como prova de desempenho semântico geral em conversas humanas.
@@ -306,6 +344,8 @@ Os benchmarks de 10 mil e 100 mil memórias usam **dados sintéticos determinís
 A memória atual é lexical/estatística; ela não usa embeddings neurais. Consultas semanticamente equivalentes que não compartilham termos suficientes ainda podem exigir outras formas de indexação ou normalização.
 
 A implementação de chat reconstrói o índice quando uma nova memória é persistida. Para ingestão contínua em milhões de registros, a próxima etapa é persistir o índice completo e suportar atualizações incrementais.
+
+O treino Wikipedia-PT usa somente uma amostra de 8,1 MiB, tokenizer por bytes e uma seed. O pequeno ganho deve ser repetido com mais seeds, datasets e tarefas de dependência longa antes de qualquer conclusão geral.
 
 ## Arquivos grandes
 

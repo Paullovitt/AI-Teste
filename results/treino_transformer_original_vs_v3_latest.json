@@ -1,0 +1,367 @@
+{
+  "metadata": {
+    "author": "Paulo Augusto",
+    "year": 2026
+  },
+  "environment": {
+    "torch": "2.13.0+cu130",
+    "cuda_runtime": "13.0",
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "bf16": true
+  },
+  "config": {
+    "steps": 3000,
+    "batch_size": 12,
+    "eval_batch_size": 16,
+    "eval_batches": 30,
+    "eval_interval": 500,
+    "warmup_steps": 200,
+    "learning_rate": 0.0003,
+    "seed": 20260813,
+    "query_length": 64,
+    "sequence_length": 256,
+    "memory_length": 128
+  },
+  "model": {
+    "vocab_size": 257,
+    "sequence_length": 256,
+    "memory_length": 128,
+    "d_model": 320,
+    "n_heads": 5,
+    "n_layers": 6,
+    "d_ff": 1280,
+    "dropout": 0.0,
+    "memory_adapter_layers": [
+      1,
+      3,
+      5
+    ]
+  },
+  "dataset": {
+    "source": "TucanoBR/wikipedia-PT",
+    "source_url": "https://huggingface.co/datasets/TucanoBR/wikipedia-PT",
+    "license": "CC-BY-SA-3.0",
+    "raw_sha256": "d5f59b5950591e915df9d923e9883cfa363c28478b70ea7674e9ba1c25022a5e",
+    "raw_file_bytes": 8531786,
+    "tokenizer": "UTF-8 byte-level; padding=0; bytes shifted by +1",
+    "sequence_length": 256,
+    "memory_length": 128,
+    "query_length": 64,
+    "retrieved_records": 2,
+    "retrieval_scope": "document",
+    "leakage_control": "article split by SHA-256; target chunks are odd; memory chunks are even; same-document future chunks are rejected",
+    "splits": {
+      "train": {
+        "retrieval_scope": "document_past_only",
+        "articles": 630,
+        "indexed_articles": 585,
+        "memory_records": 13399,
+        "target_samples": 13148,
+        "dimensions_sum": 240836,
+        "directed_edges_sum": 452574,
+        "index_build_s": 5.9539,
+        "same_document_past_hit_pct": 62.57,
+        "retrieval_avg_ms": 0.0679,
+        "retrieval_p95_ms": 0.1156,
+        "file": "data/portuguese_memory_training/train.npz",
+        "file_bytes": 1978928
+      },
+      "validation": {
+        "retrieval_scope": "document_past_only",
+        "articles": 72,
+        "indexed_articles": 72,
+        "memory_records": 1499,
+        "target_samples": 1466,
+        "dimensions_sum": 27131,
+        "directed_edges_sum": 50795,
+        "index_build_s": 0.7577,
+        "same_document_past_hit_pct": 64.87,
+        "retrieval_avg_ms": 0.0701,
+        "retrieval_p95_ms": 0.1243,
+        "file": "data/portuguese_memory_training/validation.npz",
+        "file_bytes": 224465
+      },
+      "test": {
+        "retrieval_scope": "document_past_only",
+        "articles": 81,
+        "indexed_articles": 75,
+        "memory_records": 1397,
+        "target_samples": 1360,
+        "dimensions_sum": 25901,
+        "directed_edges_sum": 47917,
+        "index_build_s": 0.7076,
+        "same_document_past_hit_pct": 61.84,
+        "retrieval_avg_ms": 0.0675,
+        "retrieval_p95_ms": 0.1159,
+        "file": "data/portuguese_memory_training/test.npz",
+        "file_bytes": 209014
+      }
+    }
+  },
+  "training": {
+    "original": {
+      "name": "original",
+      "steps": 3000,
+      "batch_size": 12,
+      "target_tokens_processed": 6948000,
+      "training_seconds": 117.665,
+      "wall_seconds_including_eval": 121.888,
+      "target_tokens_per_second": 59049.17,
+      "steps_per_second": 25.4962,
+      "rss_delta_mb": 457.355,
+      "torch_peak_allocated_mb": 468.313,
+      "torch_peak_reserved_mb": 502.0,
+      "parameters": {
+        "total": 9998720,
+        "base": 9998720,
+        "memory_adapter": 0
+      },
+      "curve": [
+        {
+          "step": 1,
+          "train_loss": 5.655602,
+          "validation_loss": 5.646387,
+          "validation_ppl": 283.266144,
+          "learning_rate": 1.4999999999999998e-06,
+          "gradient_norm": 11.532359,
+          "training_seconds": 0.298
+        },
+        {
+          "step": 500,
+          "train_loss": 2.397894,
+          "validation_loss": 2.400174,
+          "validation_ppl": 11.02509,
+          "learning_rate": 0.00029247419662787114,
+          "gradient_norm": 0.580665,
+          "training_seconds": 20.749
+        },
+        {
+          "step": 1000,
+          "train_loss": 1.957545,
+          "validation_loss": 2.015871,
+          "validation_ppl": 7.50726,
+          "learning_rate": 0.0002492894939832186,
+          "gradient_norm": 1.311523,
+          "training_seconds": 40.491
+        },
+        {
+          "step": 1500,
+          "train_loss": 1.701007,
+          "validation_loss": 1.729685,
+          "validation_ppl": 5.63888,
+          "learning_rate": 0.00018026571196472495,
+          "gradient_norm": 1.693939,
+          "training_seconds": 59.612
+        },
+        {
+          "step": 2000,
+          "train_loss": 1.664873,
+          "validation_loss": 1.582666,
+          "validation_ppl": 4.867917,
+          "learning_rate": 0.00010656220149474418,
+          "gradient_norm": 1.684875,
+          "training_seconds": 78.985
+        },
+        {
+          "step": 2500,
+          "train_loss": 1.52626,
+          "validation_loss": 1.498439,
+          "validation_ppl": 4.4747,
+          "learning_rate": 5.077289174722185e-05,
+          "gradient_norm": 1.807143,
+          "training_seconds": 98.515
+        },
+        {
+          "step": 3000,
+          "train_loss": 1.426683,
+          "validation_loss": 1.464533,
+          "validation_ppl": 4.325522,
+          "learning_rate": 3.000008497426367e-05,
+          "gradient_norm": 1.846365,
+          "training_seconds": 117.665
+        }
+      ],
+      "checkpoint": "checkpoints/portuguese_memory_transformer/original_final.pt",
+      "samples": 217,
+      "nvidia_vram_peak_mb": 1600.0,
+      "gpu_utilization_avg_pct": 97.84,
+      "gpu_utilization_peak_pct": 99.0,
+      "power_peak_w": 69.43,
+      "temperature_peak_c": 67.0
+    },
+    "v3_memory": {
+      "name": "v3_memory",
+      "steps": 3000,
+      "batch_size": 12,
+      "target_tokens_processed": 6948000,
+      "training_seconds": 158.41,
+      "wall_seconds_including_eval": 163.942,
+      "target_tokens_per_second": 43861.0,
+      "steps_per_second": 18.9383,
+      "rss_delta_mb": 118.812,
+      "torch_peak_allocated_mb": 590.615,
+      "torch_peak_reserved_mb": 644.0,
+      "parameters": {
+        "total": 12909443,
+        "base": 9998720,
+        "memory_adapter": 2910723
+      },
+      "curve": [
+        {
+          "step": 1,
+          "train_loss": 5.663469,
+          "validation_loss": 5.649177,
+          "validation_ppl": 284.05748,
+          "learning_rate": 1.4999999999999998e-06,
+          "gradient_norm": 11.433483,
+          "training_seconds": 0.132
+        },
+        {
+          "step": 500,
+          "train_loss": 2.400579,
+          "validation_loss": 2.405973,
+          "validation_ppl": 11.08921,
+          "learning_rate": 0.00029247419662787114,
+          "gradient_norm": 0.597863,
+          "training_seconds": 25.976
+        },
+        {
+          "step": 1000,
+          "train_loss": 1.965796,
+          "validation_loss": 2.028353,
+          "validation_ppl": 7.601555,
+          "learning_rate": 0.0002492894939832186,
+          "gradient_norm": 1.665872,
+          "training_seconds": 51.884
+        },
+        {
+          "step": 1500,
+          "train_loss": 1.715185,
+          "validation_loss": 1.744302,
+          "validation_ppl": 5.721904,
+          "learning_rate": 0.00018026571196472495,
+          "gradient_norm": 1.737366,
+          "training_seconds": 78.78
+        },
+        {
+          "step": 2000,
+          "train_loss": 1.669986,
+          "validation_loss": 1.586878,
+          "validation_ppl": 4.888465,
+          "learning_rate": 0.00010656220149474418,
+          "gradient_norm": 2.549596,
+          "training_seconds": 105.076
+        },
+        {
+          "step": 2500,
+          "train_loss": 1.508168,
+          "validation_loss": 1.497575,
+          "validation_ppl": 4.470832,
+          "learning_rate": 5.077289174722185e-05,
+          "gradient_norm": 1.914379,
+          "training_seconds": 132.543
+        },
+        {
+          "step": 3000,
+          "train_loss": 1.423788,
+          "validation_loss": 1.461325,
+          "validation_ppl": 4.311668,
+          "learning_rate": 3.000008497426367e-05,
+          "gradient_norm": 2.116408,
+          "training_seconds": 158.41
+        }
+      ],
+      "checkpoint": "checkpoints/portuguese_memory_transformer/v3_memory_final.pt",
+      "samples": 290,
+      "nvidia_vram_peak_mb": 1732.0,
+      "gpu_utilization_avg_pct": 96.84,
+      "gpu_utilization_peak_pct": 99.0,
+      "power_peak_w": 69.45,
+      "temperature_peak_c": 68.0
+    }
+  },
+  "evaluation": {
+    "original": {
+      "loss": 1.499021,
+      "perplexity_per_byte": 4.477302,
+      "bits_per_byte": 2.16263,
+      "batches": 85,
+      "examples": 1360,
+      "memory_mode": "none"
+    },
+    "v3_correct": {
+      "loss": 1.496057,
+      "perplexity_per_byte": 4.464054,
+      "bits_per_byte": 2.158354,
+      "batches": 85,
+      "examples": 1360,
+      "memory_mode": "correct"
+    },
+    "v3_disabled": {
+      "loss": 1.496839,
+      "perplexity_per_byte": 4.467545,
+      "bits_per_byte": 2.159482,
+      "batches": 85,
+      "examples": 1360,
+      "memory_mode": "none"
+    },
+    "v3_shuffled": {
+      "loss": 1.496515,
+      "perplexity_per_byte": 4.466097,
+      "bits_per_byte": 2.159014,
+      "batches": 85,
+      "examples": 1360,
+      "memory_mode": "shuffled"
+    }
+  },
+  "learned_memory_gates": {
+    "1": 0.117414,
+    "3": 0.114307,
+    "5": 0.121534
+  },
+  "paired_analysis": {
+    "v3_correct_vs_original": {
+      "examples": 1360,
+      "mean_loss_delta": -0.00296332,
+      "loss_delta_ci95_normal": [
+        -0.00505997,
+        -0.00086668
+      ],
+      "estimated_ppl_change_pct": -0.2959,
+      "estimated_ppl_change_ci95_pct": [
+        -0.5047,
+        -0.0866
+      ],
+      "candidate_better_examples_pct": 54.78
+    },
+    "v3_correct_vs_disabled": {
+      "examples": 1360,
+      "mean_loss_delta": -0.00078181,
+      "loss_delta_ci95_normal": [
+        -0.00123453,
+        -0.0003291
+      ],
+      "estimated_ppl_change_pct": -0.0782,
+      "estimated_ppl_change_ci95_pct": [
+        -0.1234,
+        -0.0329
+      ],
+      "candidate_better_examples_pct": 33.68
+    },
+    "v3_correct_vs_shuffled": {
+      "examples": 1360,
+      "mean_loss_delta": -0.00045754,
+      "loss_delta_ci95_normal": [
+        -0.0009976,
+        8.253e-05
+      ],
+      "estimated_ppl_change_pct": -0.0457,
+      "estimated_ppl_change_ci95_pct": [
+        -0.0997,
+        0.0083
+      ],
+      "candidate_better_examples_pct": 39.34
+    },
+    "interpretation": "Deltas negativos favorecem a V3 correta; IC que cruza zero não comprova ganho consistente."
+  }
+}

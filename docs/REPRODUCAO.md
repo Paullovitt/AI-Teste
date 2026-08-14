@@ -151,3 +151,14 @@ Snapshots das execuções feitas durante o desenvolvimento estão em `results/`.
 ## Observação sobre tempos
 
 Benchmarks de GPU, VRAM e throughput variam com temperatura, drivers, versão do `llama.cpp`, processos em segundo plano e estado da GPU. Para comparações sérias, execute várias repetições no mesmo ambiente e reporte distribuição, não apenas um único valor.
+
+# Treino controlado do Transformer com Memory V3 Fast
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-training.txt
+.\.venv\Scripts\python.exe prepare_portuguese_memory_dataset.py --target-mb 8 --retrieval-scope document
+.\.venv\Scripts\python.exe train_original_vs_v3_memory_transformer.py --steps 3000 --batch-size 12 --eval-batch-size 16 --eval-batches 30 --eval-interval 500 --warmup-steps 200
+.\.venv\Scripts\python.exe evaluate_memory_checkpoints.py
+```
+
+A preparação separa artigos por hash e permite recuperar somente blocos passados do mesmo documento. O dataset bruto e os checkpoints ficam em diretórios ignorados pelo Git; JSON e relatório conservam configuração, hash, curvas e medições.

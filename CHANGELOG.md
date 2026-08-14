@@ -1,5 +1,15 @@
 # Changelog experimental
 
+## Transformer original vs V3 integrada — 2026-08-13
+
+- pipeline reproduzível sobre uma amostra real do Wikipedia-PT;
+- controle de vazamento por artigo e rejeição de memórias futuras;
+- Transformer causal byte-level e adaptadores V3 por cross-attention;
+- comparação de 3.000 passos com PPL, tempo, VRAM e throughput;
+- avaliação pareada nos 1.360 exemplos e ablações de memória;
+- correção para buscas sem resultado não injetarem embeddings artificiais;
+- requisitos CUDA, testes e relatório experimental adicionados.
+
 ## Configuração Qwen3 8B — 2026-08-13
 
 - modelo padrão alterado para Qwen3 8B Q4_K_M em `models/`;
