@@ -1,0 +1,272 @@
+{
+  "dense": {
+    "name": "dense",
+    "loss": 1.5597903526714634,
+    "ppl": 4.757823675549381,
+    "forward_s": 0.2589465000019118,
+    "target_tokens_s": 71551.45947082972,
+    "torch_peak_mb": 61.00439453125,
+    "top1_agreement_pct": 100.0,
+    "mean_abs_logit_delta": 0.0,
+    "attention_selected_pct": 100.0,
+    "ffn_active_pct": 100.0
+  },
+  "results": [
+    {
+      "name": "kv_s8_l32_b8_d8",
+      "routing": {
+        "attention_mode": "block_router",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "attention_block_size": 8,
+        "attention_global_blocks": 8,
+        "router_dimensions": 8,
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.6288409850757974,
+      "ppl": 5.097962678299926,
+      "forward_s": 0.9971500000101514,
+      "target_tokens_s": 18580.955723623705,
+      "torch_peak_mb": 191.162109375,
+      "top1_agreement_pct": 86.16688052813211,
+      "mean_abs_logit_delta": 0.359375,
+      "attention_selected_pct": 60.16536964980545,
+      "router_dimension_pct": 12.5,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 7.149045991311764
+    },
+    {
+      "name": "kv_s8_l32_b8_d16",
+      "routing": {
+        "attention_mode": "block_router",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "attention_block_size": 8,
+        "attention_global_blocks": 8,
+        "router_dimensions": 16,
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.6311674694529057,
+      "ppl": 5.109836815968201,
+      "forward_s": 0.8550565999830724,
+      "target_tokens_s": 21668.74099371527,
+      "torch_peak_mb": 194.052734375,
+      "top1_agreement_pct": 86.23164768020311,
+      "mean_abs_logit_delta": 0.3616536458333333,
+      "attention_selected_pct": 60.16536964980545,
+      "router_dimension_pct": 25.0,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 7.398616771525757
+    },
+    {
+      "name": "kv_s8_l32_b8_d32",
+      "routing": {
+        "attention_mode": "block_router",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "attention_block_size": 8,
+        "attention_global_blocks": 8,
+        "router_dimensions": 32,
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.6300496116203347,
+      "ppl": 5.104127936312718,
+      "forward_s": 0.8686698000055912,
+      "target_tokens_s": 21329.16327916631,
+      "torch_peak_mb": 199.833984375,
+      "top1_agreement_pct": 86.32340058684349,
+      "mean_abs_logit_delta": 0.3609212239583333,
+      "attention_selected_pct": 60.16536964980545,
+      "router_dimension_pct": 50.0,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 7.2786274645486815
+    },
+    {
+      "name": "kv_s8_l32_b8_d64",
+      "routing": {
+        "attention_mode": "block_router",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "attention_block_size": 8,
+        "attention_global_blocks": 8,
+        "router_dimensions": 0,
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.630642161262262,
+      "ppl": 5.107153281738885,
+      "forward_s": 0.8459086000002571,
+      "target_tokens_s": 21903.07558049932,
+      "torch_peak_mb": 187.333984375,
+      "top1_agreement_pct": 86.22625023126602,
+      "mean_abs_logit_delta": 0.3626302083333333,
+      "attention_selected_pct": 60.16536964980545,
+      "router_dimension_pct": 100.0,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 7.3422142141315705
+    },
+    {
+      "name": "kv_s4_l32_b16_d8",
+      "routing": {
+        "attention_mode": "block_router",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "attention_block_size": 4,
+        "attention_global_blocks": 16,
+        "router_dimensions": 8,
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.6102092854923122,
+      "ppl": 5.0038583532146035,
+      "forward_s": 0.8657193999933952,
+      "target_tokens_s": 21401.853764789554,
+      "torch_peak_mb": 194.490234375,
+      "top1_agreement_pct": 88.34196651975313,
+      "mean_abs_logit_delta": 0.3114420572916667,
+      "attention_selected_pct": 60.554474708171206,
+      "router_dimension_pct": 12.5,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 5.171160060630298
+    },
+    {
+      "name": "kv_s4_l32_b16_d16",
+      "routing": {
+        "attention_mode": "block_router",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "attention_block_size": 4,
+        "attention_global_blocks": 16,
+        "router_dimensions": 16,
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.6109480981382063,
+      "ppl": 5.00755663304395,
+      "forward_s": 0.8926816000057443,
+      "target_tokens_s": 20755.440685548772,
+      "torch_peak_mb": 199.880859375,
+      "top1_agreement_pct": 88.37974717219672,
+      "mean_abs_logit_delta": 0.3116048177083333,
+      "attention_selected_pct": 60.554474708171206,
+      "router_dimension_pct": 25.0,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 5.248890554266539
+    },
+    {
+      "name": "kv_s4_l32_b16_d32",
+      "routing": {
+        "attention_mode": "block_router",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "attention_block_size": 4,
+        "attention_global_blocks": 16,
+        "router_dimensions": 32,
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.6127908933965653,
+      "ppl": 5.016793042455199,
+      "forward_s": 0.915017599996645,
+      "target_tokens_s": 20248.790843004477,
+      "torch_peak_mb": 209.724609375,
+      "top1_agreement_pct": 88.29878891507784,
+      "mean_abs_logit_delta": 0.312255859375,
+      "attention_selected_pct": 60.554474708171206,
+      "router_dimension_pct": 50.0,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 5.443021527608738
+    },
+    {
+      "name": "kv_s4_l32_b16_d64",
+      "routing": {
+        "attention_mode": "block_router",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "attention_block_size": 4,
+        "attention_global_blocks": 16,
+        "router_dimensions": 0,
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.6129337699508008,
+      "ppl": 5.017509875766535,
+      "forward_s": 0.8445284999943397,
+      "target_tokens_s": 21938.868848267623,
+      "torch_peak_mb": 188.162109375,
+      "top1_agreement_pct": 88.2556103169918,
+      "mean_abs_logit_delta": 0.3130696614583333,
+      "attention_selected_pct": 60.554474708171206,
+      "router_dimension_pct": 100.0,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 5.458087939485656
+    }
+  ]
+}

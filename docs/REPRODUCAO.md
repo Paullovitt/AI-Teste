@@ -162,3 +162,23 @@ Benchmarks de GPU, VRAM e throughput variam com temperatura, drivers, versão do
 ```
 
 A preparação separa artigos por hash e permite recuperar somente blocos passados do mesmo documento. O dataset bruto e os checkpoints ficam em diretórios ignorados pelo Git; JSON e relatório conservam configuração, hash, curvas e medições.
+
+## Experimentos de arquitetura dimensional
+
+```powershell
+.\.venv\Scripts\python.exe benchmark_dimensional_oracle.py
+.\.venv\Scripts\python.exe benchmark_kv_router_dimensions.py
+.\.venv\Scripts\python.exe train_ffn_dimensional_router.py
+.\.venv\Scripts\python.exe benchmark_ffn_learned_router.py
+.\.venv\Scripts\python.exe train_ffn_token_router.py
+.\.venv\Scripts\python.exe benchmark_ffn_token_router.py
+.\.venv\Scripts\python.exe benchmark_moe_learned_router.py
+```
+
+O teste no Qwen3 8B é mais demorado:
+
+```powershell
+.\.venv\Scripts\python.exe benchmark_qwen8b_context_routing.py
+```
+
+Os checkpoints dos pequenos roteadores são regeneráveis e permanecem ignorados pelo Git.

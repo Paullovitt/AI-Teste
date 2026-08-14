@@ -21,3 +21,5 @@ tools/llama.cpp/
 tools/downloads/
 data/
 checkpoints/
+
+tools/llama.cpp-src/

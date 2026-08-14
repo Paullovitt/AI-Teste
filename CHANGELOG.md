@@ -1,5 +1,18 @@
 # Changelog experimental
 
+## Roteamento dimensional interno — 2026-08-13
+
+- branch experimental isolada com checkpoint Git anterior às mudanças;
+- KV dimensional e atenção híbrida local + blocos antigos;
+- roteador KV reduzido para 8/64 dimensões por head;
+- seletores oracle para medir o limite de sparsidade;
+- FFN block-sparse e roteadores aprendidos por sequência e por token;
+- pseudo-MoE testado e registrado como resultado negativo nesta configuração;
+- proxy Qwen3 8B comparando histórico, recência, dimensional e híbrido;
+- pontos de integração no llama.cpp build 10416 documentados;
+- 25 testes automatizados passando.
+
+
 ## Transformer original vs V3 integrada — 2026-08-13
 
 - pipeline reproduzível sobre uma amostra real do Wikipedia-PT;

@@ -1,0 +1,242 @@
+{
+  "examples": 96,
+  "results": [
+    {
+      "name": "dense",
+      "loss": 1.5597903526714634,
+      "ppl": 4.757823675549381,
+      "forward_s": 0.28681250000954606,
+      "target_tokens_s": 64599.69492049101,
+      "torch_peak_mb": 61.00439453125,
+      "top1_agreement_pct": 100.0,
+      "mean_abs_logit_delta": 0.0,
+      "attention_selected_pct": 100.0,
+      "ffn_active_pct": 100.0
+    },
+    {
+      "name": "attn_oracle_k32",
+      "routing": {
+        "attention_mode": "oracle",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.860155939026406,
+      "ppl": 6.424738560794158,
+      "forward_s": 0.4277851999977429,
+      "target_tokens_s": 43311.45631054501,
+      "torch_peak_mb": 78.83642578125,
+      "top1_agreement_pct": 68.61506750186285,
+      "mean_abs_logit_delta": 0.8396809895833334,
+      "attention_selected_pct": 23.394941634241246,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 35.03523877547438
+    },
+    {
+      "name": "attn_oracle_k64",
+      "routing": {
+        "attention_mode": "oracle",
+        "local_window": 32,
+        "global_k": 64,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.628328833967087,
+      "ppl": 5.095352419542584,
+      "forward_s": 0.4342776000048616,
+      "target_tokens_s": 42663.955036577034,
+      "torch_peak_mb": 104.14892578125,
+      "top1_agreement_pct": 85.88622361421585,
+      "mean_abs_logit_delta": 0.3785807291666667,
+      "attention_selected_pct": 43.67704280155642,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 7.0941835387421825
+    },
+    {
+      "name": "attn_oracle_k96",
+      "routing": {
+        "attention_mode": "oracle",
+        "local_window": 32,
+        "global_k": 96,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.586086082129075,
+      "ppl": 4.884593568467167,
+      "forward_s": 0.545640700005606,
+      "target_tokens_s": 33956.41124243415,
+      "torch_peak_mb": 128.52392578125,
+      "top1_agreement_pct": 91.74222548802695,
+      "mean_abs_logit_delta": 0.21700032552083334,
+      "attention_selected_pct": 60.84630350194553,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 2.664451260967504
+    },
+    {
+      "name": "attn_oracle_k128",
+      "routing": {
+        "attention_mode": "oracle",
+        "local_window": 32,
+        "global_k": 128,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.5708808964810017,
+      "ppl": 4.810884218730304,
+      "forward_s": 0.6491068999930576,
+      "target_tokens_s": 28543.834613679446,
+      "torch_peak_mb": 151.96142578125,
+      "top1_agreement_pct": 94.94818424185118,
+      "mean_abs_logit_delta": 0.12967936197916666,
+      "attention_selected_pct": 74.90272373540856,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 1.115227187875889
+    },
+    {
+      "name": "ffn_oracle_50",
+      "routing": {
+        "attention_mode": "dense",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "ffn_mode": "oracle",
+        "ffn_block_size": 64,
+        "ffn_active_fraction": 0.5,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.9707258550614273,
+      "ppl": 7.175883249617943,
+      "forward_s": 0.1868596999993315,
+      "target_tokens_s": 99154.60637080272,
+      "torch_peak_mb": 68.84619140625,
+      "top1_agreement_pct": 61.695810655752815,
+      "mean_abs_logit_delta": 1.5345052083333333,
+      "attention_selected_pct": 100.0,
+      "ffn_active_pct": 50.0,
+      "ppl_change_pct": 50.822807631460854
+    },
+    {
+      "name": "ffn_oracle_75",
+      "routing": {
+        "attention_mode": "dense",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "ffn_mode": "oracle",
+        "ffn_block_size": 64,
+        "ffn_active_fraction": 0.75,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.6351651931261975,
+      "ppl": 5.130305418221539,
+      "forward_s": 0.16110400000980007,
+      "target_tokens_s": 115006.4554503484,
+      "torch_peak_mb": 68.84619140625,
+      "top1_agreement_pct": 83.09045558174452,
+      "mean_abs_logit_delta": 0.59814453125,
+      "attention_selected_pct": 100.0,
+      "ffn_active_pct": 75.0,
+      "ppl_change_pct": 7.828826120361598
+    },
+    {
+      "name": "ffn_oracle_90",
+      "routing": {
+        "attention_mode": "dense",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "ffn_mode": "oracle",
+        "ffn_block_size": 64,
+        "ffn_active_fraction": 0.9,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.5763515413116298,
+      "ppl": 4.8372749790320375,
+      "forward_s": 0.16664479999235482,
+      "target_tokens_s": 111182.58716053554,
+      "torch_peak_mb": 68.84619140625,
+      "top1_agreement_pct": 91.62888353069624,
+      "mean_abs_logit_delta": 0.2640787760416667,
+      "attention_selected_pct": 100.0,
+      "ffn_active_pct": 90.0,
+      "ppl_change_pct": 1.6699085317297468
+    },
+    {
+      "name": "ffn_oracle_95",
+      "routing": {
+        "attention_mode": "dense",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "ffn_mode": "oracle",
+        "ffn_block_size": 64,
+        "ffn_active_fraction": 0.95,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.5652905729356412,
+      "ppl": 4.784064853718081,
+      "forward_s": 0.15305439999792725,
+      "target_tokens_s": 121054.99744045854,
+      "torch_peak_mb": 68.84619140625,
+      "top1_agreement_pct": 94.4192553559939,
+      "mean_abs_logit_delta": 0.16426595052083334,
+      "attention_selected_pct": 100.0,
+      "ffn_active_pct": 94.99999999999999,
+      "ppl_change_pct": 0.5515374246329197
+    }
+  ],
+  "warning": "Oracle selectors compute dense activations/scores first; use only as sparsity upper bound."
+}

@@ -1,0 +1,47 @@
+{
+  "dense": {
+    "name": "dense",
+    "loss": 1.5597903526714634,
+    "ppl": 4.757823675549381,
+    "forward_s": 0.24834489999557263,
+    "target_tokens_s": 74605.92104098095,
+    "torch_peak_mb": 61.00439453125,
+    "top1_agreement_pct": 100.0,
+    "mean_abs_logit_delta": 0.0,
+    "attention_selected_pct": 100.0,
+    "ffn_active_pct": 100.0
+  },
+  "results": [
+    {
+      "active_fraction": 0.5,
+      "ppl": 8.916400149990794,
+      "ppl_change_pct": 87.4050145198209,
+      "top1_agreement_pct": 53.756475572784744
+    },
+    {
+      "active_fraction": 0.7,
+      "ppl": 5.660647229959586,
+      "ppl_change_pct": 18.97555722902986,
+      "top1_agreement_pct": 75.51273529728255
+    },
+    {
+      "active_fraction": 0.8,
+      "ppl": 5.152804579661736,
+      "ppl_change_pct": 8.301713788641973,
+      "top1_agreement_pct": 82.79900451501211
+    },
+    {
+      "active_fraction": 0.9,
+      "ppl": 4.896932266828862,
+      "ppl_change_pct": 2.923786183888333,
+      "top1_agreement_pct": 89.39442758758864
+    },
+    {
+      "active_fraction": 0.95,
+      "ppl": 4.817187064832781,
+      "ppl_change_pct": 1.2477004893743704,
+      "top1_agreement_pct": 92.94041146834692
+    }
+  ],
+  "note": "predicted_mask computes dense gate/up to evaluate router fidelity only"
+}

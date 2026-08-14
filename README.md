@@ -337,6 +337,39 @@ Instalação e reprodução:
 
 O relatório está em [`docs/RELATORIO_TREINO_TRANSFORMER_ORIGINAL_VS_V3.md`](docs/RELATORIO_TREINO_TRANSFORMER_ORIGINAL_VS_V3.md) e os dados brutos em [`results/treino_transformer_original_vs_v3_latest.json`](results/treino_transformer_original_vs_v3_latest.json).
 
+## Arquitetura dimensional dentro do Transformer
+
+Foi adicionada uma bancada experimental que aplica a ideia dimensional também
+à computação interna do Transformer, mantendo os pesos base congelados:
+
+- KV/atenção por postings de dimensões;
+- atenção híbrida local + blocos antigos selecionados;
+- roteador KV usando apenas as dimensões mais fortes da query;
+- FFN block-sparse com roteador heurístico e aprendido;
+- pseudo-MoE dimensional;
+- seletores oracle para medir o limite superior de sparsidade.
+
+Melhor ponto de KV no checkpoint instrumentável: ~74,6% das chaves finas e
+apenas 8/64 dimensões no roteador, com +2,40% de PPL. Um ponto mais agressivo
+usa ~60,6% das chaves e apresenta +5,17% de PPL. O roteador por-token da FFN
+ficou em +2,92% de PPL com 90% dos blocos e +1,25% com 95%.
+
+No proxy com o Qwen3 8B e 180 registros, o dimensional top-3 acertou 10/10
+campos, contra 8/10 do histórico completo, reduzindo o prompt de 14.507 para
+191 tokens e o tempo médio de 32,42 s para 5,18 s. Esse teste valida a seleção
+de contexto no modelo grande; o kernel KV interno do GGUF ainda não foi
+substituído.
+
+Reprodução rápida:
+
+```powershell
+.\RUN_ARQUITETURA_DIMENSIONAL.bat
+.\RUN_QWEN8B_ROUTING.bat
+```
+
+Relatório completo:
+[`docs/RELATORIO_ARQUITETURA_DIMENSIONAL_COMPLETO.md`](docs/RELATORIO_ARQUITETURA_DIMENSIONAL_COMPLETO.md).
+
 ## Limitações importantes
 
 Os benchmarks de 10 mil e 100 mil memórias usam **dados sintéticos determinísticos**, com códigos e identificadores controlados. Isso é útil para medir escala, RAM, latência e capacidade de recuperar fatos sem ambiguidade, mas não deve ser interpretado como prova de desempenho semântico geral em conversas humanas.

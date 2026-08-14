@@ -1,0 +1,83 @@
+{
+  "dense": {
+    "name": "dense",
+    "loss": 1.559790359259887,
+    "ppl": 4.757823706895938,
+    "forward_s": 0.2553681999888795,
+    "target_tokens_s": 72554.06115877716,
+    "torch_peak_mb": 61.00439453125,
+    "top1_agreement_pct": 100.0,
+    "mean_abs_logit_delta": 0.0,
+    "attention_selected_pct": 100.0,
+    "ffn_active_pct": 100.0
+  },
+  "results": [
+    {
+      "name": "balanced",
+      "routing": {
+        "attention_mode": "block_router",
+        "local_window": 32,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "attention_block_size": 4,
+        "attention_global_blocks": 16,
+        "router_dimensions": 8,
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.6102092854923122,
+      "ppl": 5.0038583532146035,
+      "forward_s": 1.1037706999959482,
+      "target_tokens_s": 16786.095155513744,
+      "torch_peak_mb": 194.490234375,
+      "top1_agreement_pct": 88.34196651975313,
+      "mean_abs_logit_delta": 0.3114420572916667,
+      "attention_selected_pct": 60.554474708171206,
+      "router_dimension_pct": 12.5,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 5.17115936771817,
+      "estimated_qk_score_work_pct": 63.679474708171206
+    },
+    {
+      "name": "high_fidelity",
+      "routing": {
+        "attention_mode": "block_router",
+        "local_window": 64,
+        "global_k": 32,
+        "ngram_orders": [
+          1,
+          2,
+          3
+        ],
+        "attention_block_size": 4,
+        "attention_global_blocks": 16,
+        "router_dimensions": 8,
+        "ffn_mode": "dense",
+        "ffn_block_size": 128,
+        "ffn_active_fraction": 1.0,
+        "moe_experts": 5,
+        "moe_active_experts": 5
+      },
+      "loss": 1.5834795963373003,
+      "ppl": 4.871878522723987,
+      "forward_s": 1.1463366999996651,
+      "target_tokens_s": 16162.790565813179,
+      "torch_peak_mb": 238.466796875,
+      "top1_agreement_pct": 92.03907350699106,
+      "mean_abs_logit_delta": 0.21240234375,
+      "attention_selected_pct": 74.61089494163424,
+      "router_dimension_pct": 12.5,
+      "ffn_active_pct": 100.0,
+      "ppl_change_pct": 2.3972055892432342,
+      "estimated_qk_score_work_pct": 77.73589494163424
+    }
+  ],
+  "estimate_note": "QK work estimate = fine selected fraction + centroid routing fraction (router_dims/head_dim)/block_size."
+}

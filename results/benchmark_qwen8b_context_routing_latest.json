@@ -1,0 +1,310 @@
+{
+  "model": "Qwen3-8B-Q4_K_M.gguf",
+  "record_count": 180,
+  "local_records": 8,
+  "results": [
+    {
+      "target": "R000037",
+      "name": "NEBULA-000037",
+      "modes": [
+        {
+          "mode": "full",
+          "prompt_tokens": 14507,
+          "prompt_chars": 38482,
+          "retrieval_ms": 0.0,
+          "retrieved_ids": [],
+          "elapsed_s": 33.808,
+          "generation_tps": 5.6,
+          "prompt_tps": 665.4,
+          "vram_peak_mb": 5581.0,
+          "answer": "NEBULA-000037 | 186 | FluxPro-L93 | E137 | 37",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 4,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-497732",
+              "hours": "186",
+              "fluid": "FluxPro-L93",
+              "alarm": "E137",
+              "pressure": "37"
+            }
+          }
+        },
+        {
+          "mode": "local8",
+          "prompt_tokens": 749,
+          "prompt_chars": 2014,
+          "retrieval_ms": 0.0,
+          "retrieved_ids": [
+            "R000174",
+            "R000177",
+            "R000178",
+            "R000180",
+            "R000173",
+            "R000179",
+            "R000175",
+            "R000176"
+          ],
+          "elapsed_s": 5.134,
+          "generation_tps": 15.5,
+          "prompt_tps": 781.3,
+          "vram_peak_mb": 4383.0,
+          "answer": "CODIGO | HORAS | FLUIDO | ALARME | PRESSAO",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": false,
+              "fluid": false,
+              "alarm": false,
+              "pressure": false
+            },
+            "correct_fields": 0,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-497732",
+              "hours": "186",
+              "fluid": "FluxPro-L93",
+              "alarm": "E137",
+              "pressure": "37"
+            }
+          }
+        },
+        {
+          "mode": "dimensional_top3",
+          "prompt_tokens": 191,
+          "prompt_chars": 544,
+          "retrieval_ms": 0.2023999986704439,
+          "retrieved_ids": [
+            "R000037"
+          ],
+          "elapsed_s": 5.187,
+          "generation_tps": 16.4,
+          "prompt_tps": 578.5,
+          "vram_peak_mb": 4378.0,
+          "answer": "ZX-497732 | 186 | FluxPro-L93 | E137 | 37",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-497732",
+              "hours": "186",
+              "fluid": "FluxPro-L93",
+              "alarm": "E137",
+              "pressure": "37"
+            }
+          }
+        },
+        {
+          "mode": "hybrid_local8_top3",
+          "prompt_tokens": 835,
+          "prompt_chars": 2234,
+          "retrieval_ms": 0.2023999986704439,
+          "retrieved_ids": [
+            "R000037",
+            "R000174",
+            "R000177",
+            "R000178",
+            "R000180",
+            "R000173",
+            "R000179",
+            "R000175",
+            "R000176"
+          ],
+          "elapsed_s": 6.025,
+          "generation_tps": 15.3,
+          "prompt_tps": 796.4,
+          "vram_peak_mb": 4381.0,
+          "answer": "ZX-497732 | 186 | FluxPro-L93 | E137 | 37",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-497732",
+              "hours": "186",
+              "fluid": "FluxPro-L93",
+              "alarm": "E137",
+              "pressure": "37"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "target": "R000109",
+      "name": "NEBULA-000109",
+      "modes": [
+        {
+          "mode": "full",
+          "prompt_tokens": 14507,
+          "prompt_chars": 38482,
+          "retrieval_ms": 0.0,
+          "retrieved_ids": [],
+          "elapsed_s": 31.037,
+          "generation_tps": 5.7,
+          "prompt_tps": 663.0,
+          "vram_peak_mb": 5463.0,
+          "answer": "NEBULA-000109 | 324 | FluxPro-F59 | E209 | 37",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 4,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-167900",
+              "hours": "324",
+              "fluid": "FluxPro-F59",
+              "alarm": "E209",
+              "pressure": "37"
+            }
+          }
+        },
+        {
+          "mode": "local8",
+          "prompt_tokens": 749,
+          "prompt_chars": 2014,
+          "retrieval_ms": 0.0,
+          "retrieved_ids": [
+            "R000174",
+            "R000177",
+            "R000178",
+            "R000180",
+            "R000173",
+            "R000179",
+            "R000175",
+            "R000176"
+          ],
+          "elapsed_s": 5.142,
+          "generation_tps": 15.3,
+          "prompt_tps": 778.6,
+          "vram_peak_mb": 4307.0,
+          "answer": "CODIGO | HORAS | FLUIDO | ALARME | PRESSAO",
+          "evaluation": {
+            "matched": {
+              "code": false,
+              "hours": false,
+              "fluid": false,
+              "alarm": false,
+              "pressure": false
+            },
+            "correct_fields": 0,
+            "total_fields": 5,
+            "all_correct": false,
+            "expected": {
+              "code": "ZX-167900",
+              "hours": "324",
+              "fluid": "FluxPro-F59",
+              "alarm": "E209",
+              "pressure": "37"
+            }
+          }
+        },
+        {
+          "mode": "dimensional_top3",
+          "prompt_tokens": 191,
+          "prompt_chars": 544,
+          "retrieval_ms": 0.16349999714293517,
+          "retrieved_ids": [
+            "R000109"
+          ],
+          "elapsed_s": 5.165,
+          "generation_tps": 16.5,
+          "prompt_tps": 577.9,
+          "vram_peak_mb": 4301.0,
+          "answer": "ZX-167900 | 324 | FluxPro-F59 | E209 | 37",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-167900",
+              "hours": "324",
+              "fluid": "FluxPro-F59",
+              "alarm": "E209",
+              "pressure": "37"
+            }
+          }
+        },
+        {
+          "mode": "hybrid_local8_top3",
+          "prompt_tokens": 835,
+          "prompt_chars": 2234,
+          "retrieval_ms": 0.16349999714293517,
+          "retrieved_ids": [
+            "R000109",
+            "R000174",
+            "R000177",
+            "R000178",
+            "R000180",
+            "R000173",
+            "R000179",
+            "R000175",
+            "R000176"
+          ],
+          "elapsed_s": 6.071,
+          "generation_tps": 15.3,
+          "prompt_tps": 801.9,
+          "vram_peak_mb": 4295.0,
+          "answer": "ZX-167900 | 324 | FluxPro-F59 | E209 | 37",
+          "evaluation": {
+            "matched": {
+              "code": true,
+              "hours": true,
+              "fluid": true,
+              "alarm": true,
+              "pressure": true
+            },
+            "correct_fields": 5,
+            "total_fields": 5,
+            "all_correct": true,
+            "expected": {
+              "code": "ZX-167900",
+              "hours": "324",
+              "fluid": "FluxPro-F59",
+              "alarm": "E209",
+              "pressure": "37"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "note": "Proxy de selecao de contexto; nao modifica o KV interno do llama.cpp."
+}

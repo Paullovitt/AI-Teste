@@ -1,0 +1,54 @@
+{
+  "train_token_samples_per_layer": 10240,
+  "validation_token_samples_per_layer": 2560,
+  "metrics": [
+    {
+      "layer": 0,
+      "top_10_recall_pct": 82.32031464576721,
+      "top_14_recall_pct": 87.88783550262451,
+      "top_16_recall_pct": 91.10107421875,
+      "top_18_recall_pct": 94.89366412162781,
+      "top_19_recall_pct": 97.02714085578918
+    },
+    {
+      "layer": 1,
+      "top_10_recall_pct": 83.39062333106995,
+      "top_14_recall_pct": 88.70535492897034,
+      "top_16_recall_pct": 91.35986566543579,
+      "top_18_recall_pct": 94.77213621139526,
+      "top_19_recall_pct": 96.86471819877625
+    },
+    {
+      "layer": 2,
+      "top_10_recall_pct": 74.3945300579071,
+      "top_14_recall_pct": 83.77510905265808,
+      "top_16_recall_pct": 88.53759765625,
+      "top_18_recall_pct": 93.67838501930237,
+      "top_19_recall_pct": 96.56044244766235
+    },
+    {
+      "layer": 3,
+      "top_10_recall_pct": 71.96093797683716,
+      "top_14_recall_pct": 81.93638324737549,
+      "top_16_recall_pct": 87.4096691608429,
+      "top_18_recall_pct": 92.99479126930237,
+      "top_19_recall_pct": 96.1718738079071
+    },
+    {
+      "layer": 4,
+      "top_10_recall_pct": 68.47265362739563,
+      "top_14_recall_pct": 79.97767925262451,
+      "top_16_recall_pct": 85.8569324016571,
+      "top_18_recall_pct": 92.45876669883728,
+      "top_19_recall_pct": 95.91899514198303
+    },
+    {
+      "layer": 5,
+      "top_10_recall_pct": 69.6093738079071,
+      "top_14_recall_pct": 80.71428537368774,
+      "top_16_recall_pct": 86.6992175579071,
+      "top_18_recall_pct": 92.8797721862793,
+      "top_19_recall_pct": 96.19038105010986
+    }
+  ]
+}
