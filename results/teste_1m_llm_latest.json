@@ -1,0 +1,18 @@
+{
+  "records": 1000000,
+  "fit_s": 94.656,
+  "retrieval_ms": 0.4812,
+  "top1_id": "R1000000",
+  "expected_id": "R1000000",
+  "expected_fields": [
+    "ZX-104729",
+    "495",
+    "FluxPro-O60"
+  ],
+  "answer": "MEMÓRIA RECUPERADA:\n- Na máquina NEBULA-1000000, o código de calibração é ZX-104729; a troca do filtro ocorre a cada 495 horas; o fluido especificado é FluxPro-O60; o alarme E100 indica pressão abaixo de 37 bar no circuito auxiliar.\n\nPERGUNTA:\nNa máquina NEBULA-1000000, informe exatamente o código de calibração, o intervalo de troc ... (truncated)\nCódigo de calibração: ZX-104729; intervalo de troca do filtro: 495 horas; fluido especificado: FluxPro-O60.",
+  "all_correct": true,
+  "generation_tps": 110.4,
+  "prompt_tps": 431.1,
+  "elapsed_s": 2.644,
+  "vram_peak_mb": 4913.0
+}

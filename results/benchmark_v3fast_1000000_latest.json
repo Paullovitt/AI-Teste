@@ -1,0 +1,26 @@
+{
+  "dataset_records": 1000000,
+  "dimensions": 1003773,
+  "directed_edges": 3807517,
+  "fit_s": 94.049,
+  "rss_delta_mb": 297.0,
+  "storage_mb": 219.3,
+  "exact_accuracy_pct": 100.0,
+  "exact_ms_avg": 0.2774,
+  "exact_ms_p95": 0.3405,
+  "assoc_top1_pct": 100,
+  "assoc_ms_avg": 91.7237,
+  "assoc_ms_p95": 94.6416,
+  "word_info_ms_avg": 237.1072,
+  "word_info_ms_min": 234.3864,
+  "files": [
+    {
+      "file": "ultra_v3fast_docstore_1000000.bin",
+      "bytes": 223952497
+    },
+    {
+      "file": "ultra_v3fast_docstore_1000000.terms.bin",
+      "bytes": 6012153
+    }
+  ]
+}

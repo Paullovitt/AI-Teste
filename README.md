@@ -1,5 +1,7 @@
 # AI-Teste — memória dimensional externa para LLM local
 
+> **Status: protótipo experimental.** Este projeto ainda não é uma implementação de produção. Os benchmarks servem para validar arquitetura, consumo de recursos, latência e recuperação controlada. Os resultados atuais usam principalmente dados sintéticos determinísticos e não devem ser interpretados como prova de desempenho semântico geral em conversas reais.
+
 Projeto experimental para testar uma memória persistente externa, estatística e esparsa, usada junto a um LLM pequeno executado localmente com `llama.cpp`.
 
 A proposta principal é não manter todo o histórico dentro da janela de contexto do Transformer. Em vez disso, os fatos ficam fora do LLM e são recuperados antes de cada geração.
@@ -28,7 +30,7 @@ memória textual
    └─ arestas A → B → contagem de ocorrência
 ```
 
-Na versão final, os textos completos não ficam duplicados em objetos Python. Eles são colocados em um docstore binário, enquanto a busca usa arrays compactos de inteiros.
+Na versão atual, os textos completos não ficam duplicados em objetos Python. Eles são colocados em um docstore binário, enquanto a busca usa arrays compactos de inteiros.
 
 Fluxo de inferência:
 
@@ -48,7 +50,7 @@ resposta
 
 ## Implementação recomendada
 
-A interface estável é:
+A interface experimental usada nos benchmarks mais recentes é:
 
 ```python
 from dimensional_memory_final import DimensionalMemoryFinal
@@ -102,19 +104,118 @@ O histórico completo gerou aproximadamente **20.529 tokens** e excedeu a janela
 
 A memória dimensional continuou respondendo normalmente, recuperando somente os fatos relevantes.
 
-### Escala
+## Escala medida
 
-| Memórias | Implementação | Busca média | Acerto |
-|---:|---|---:|---:|
-| 10.000 | busca linear | ~1.355 ms | 100% |
-| 100.000 | busca linear | ~14.992 ms | 100% |
-| 100.000 | índice esparso inicial | ~12,13 ms | 100% |
-| 100.000 | ultracompacta final, busca exata | **~0,19 ms** | **100%** |
-| 100.000 | ultracompacta final, busca associativa | **~1,18 ms** | **100% top-1** |
+### 100 mil memórias — V3 Fast
 
-A consulta de um nó propositalmente muito conectado no grafo (`nebula`) ficou em aproximadamente **23 ms**.
+Benchmark mais recente:
 
-### RAM — 100 mil memórias
+- memórias: **100.000**
+- dimensões: **203.773**
+- relações direcionadas: **407.517**
+- construção do índice: **9,078 s**
+- RAM adicional observada: **39,6 MB**
+- busca exata média: **0,1954 ms**
+- busca associativa média: **1,3474 ms**
+- acerto exato: **100%**
+- acerto associativo top-1: **100%**
+- consulta ao nó muito conectado `nebula`: **24,44 ms** em média
+
+### 1 milhão de memórias — V3 Fast
+
+O protótipo também foi testado com **1.000.000 de memórias** na mesma máquina.
+
+| Métrica | Resultado medido |
+|---|---:|
+| memórias | **1.000.000** |
+| dimensões | **1.003.773** |
+| relações direcionadas | **3.807.517** |
+| construção do índice | **94,049 s** |
+| RAM adicional | **297 MB** |
+| armazenamento do docstore + termos | **219,3 MB** |
+| busca exata média | **0,2774 ms** |
+| busca exata p95 | **0,3405 ms** |
+| busca associativa média | **91,72 ms** |
+| busca associativa p95 | **94,64 ms** |
+| acerto exato | **100%** |
+| acerto associativo top-1 | **100%** |
+| consulta ao nó `nebula` | **237,11 ms** em média |
+
+O resultado mostra duas características diferentes:
+
+1. A busca por identificadores/termos muito discriminativos continuou sub-milisegundo mesmo com 1 milhão de memórias.
+2. A busca associativa e nós muito conectados ficaram significativamente mais caros. Esse é o principal gargalo identificado antes de tentar escalas muito maiores.
+
+### Teste completo: 1 milhão de memórias + Qwen3 1.7B
+
+Também foi executado o fluxo completo:
+
+```text
+1.000.000 memórias
+        ↓
+busca dimensional
+        ↓
+memória recuperada
+        ↓
+Qwen3 1.7B
+        ↓
+resposta
+```
+
+A consulta foi feita sobre um registro no final do conjunto (`R1000000`).
+
+Resultado:
+
+- recuperação externa: **0,4812 ms**
+- registro correto recuperado em top-1
+- código esperado: `ZX-104729`
+- intervalo esperado: `495 horas`
+- fluido esperado: `FluxPro-O60`
+- resposta do Qwen: **3/3 campos corretos**
+- geração: **110,4 tok/s**
+- processamento do prompt: **431,1 tok/s**
+- tempo total da geração: **2,644 s**
+
+O valor bruto de VRAM nesse teste foi influenciado por outros processos que já estavam usando a GPU, portanto não é usado como comparação direta com os benchmarks anteriores.
+
+## Equivalência aproximada em tokens
+
+Os 1 milhão de registros sintéticos usados nesse teste somam aproximadamente **212 milhões de caracteres**.
+
+Usando uma aproximação de 3 a 4 caracteres por token para esse tipo de texto, isso representa aproximadamente:
+
+- **53 milhões de tokens** usando 4 caracteres/token;
+- **71 milhões de tokens** usando 3 caracteres/token.
+
+Essa conversão é apenas uma estimativa de volume textual, não uma tokenização exata pelo tokenizer do Qwen.
+
+## Projeção experimental para 1 bilhão de tokens
+
+**1 bilhão de tokens ainda não foi testado.** Os números abaixo são apenas uma extrapolação linear do benchmark de 1 milhão de memórias e devem ser tratados como hipótese para orientar o próximo experimento.
+
+Para esse mesmo formato de registros, 1 bilhão de tokens corresponderia aproximadamente a **14,2 a 18,9 milhões de memórias**.
+
+Se armazenamento, RAM e tempo de construção crescessem de forma aproximadamente linear, a ordem de grandeza projetada seria:
+
+| Recurso | Projeção aproximada |
+|---|---:|
+| memórias | 14,2–18,9 milhões |
+| armazenamento | ~3,1–4,1 GB |
+| RAM adicional | ~4,2–5,6 GB |
+| construção inicial | ~22–30 minutos |
+
+Essa projeção **não significa que a implementação atual já suporta 1 bilhão de tokens com a mesma latência**. O benchmark de 1 milhão revelou que a busca associativa cresce muito mais rápido que a busca exata.
+
+Antes de testar a escala de 1 bilhão, as próximas otimizações previstas são:
+
+- particionamento/sharding do índice;
+- redução antecipada do conjunto de candidatos;
+- tratamento especial para termos/nós extremamente frequentes;
+- persistência incremental do índice;
+- benchmark intermediário em 10 milhões de memórias;
+- medição de p50/p95/p99 em consultas reais e sintéticas.
+
+## Evolução de RAM — 100 mil memórias
 
 | Estágio | RAM adicional observada |
 |---|---:|
@@ -125,25 +226,19 @@ A consulta de um nó propositalmente muito conectado no grafo (`nebula`) ficou e
 
 A redução foi obtida removendo strings, listas, vetores e arestas como objetos Python do caminho crítico e substituindo-os por arrays contínuos, IDs inteiros, blobs UTF-8 e `mmap`.
 
-### Teste final com Qwen + 100 mil memórias
-
-Foram consultados registros no início, meio e fim do conjunto de 100 mil memórias. Resultado observado:
-
-- 3/3 respostas corretas
-- busca externa antes do LLM: aproximadamente 0,38–0,46 ms
-- geração: aproximadamente 117–130 tok/s
-- geração completa: aproximadamente 2,4 s
-
 ## Estrutura do projeto
 
 - `dimensional_memory.py` — primeira versão, simples e legível.
 - `dimensional_memory_indexed.py` — primeiro índice invertido.
 - `dimensional_memory_compact.py` — redução inicial de objetos Python.
 - `dimensional_memory_ultracompact*.py` — evolução da compactação.
-- `dimensional_memory_final.py` — interface recomendada.
+- `dimensional_memory_final.py` — interface experimental recomendada.
 - `chat_memoria_dimensional.py` — demonstração de chat single-turn com memória persistente externa.
 - `benchmark_llm.py` — runner do `llama.cpp` e coleta opcional de métricas via `nvidia-smi`.
-- `benchmark_*.py` / `teste_*.py` — benchmarks e experimentos reproduzíveis.
+- `benchmark_v3fast_100k.py` — benchmark de 100 mil memórias.
+- `benchmark_v3fast_scale.py` — benchmark parametrizável usado no teste de 1 milhão.
+- `teste_1m_llm.py` — teste completo com 1 milhão de memórias + Qwen.
+- `benchmark_*.py` / `teste_*.py` — demais benchmarks e experimentos reproduzíveis.
 - `results/` — snapshots JSON dos testes executados.
 - `docs/` — metodologia, arquitetura e relatórios históricos.
 
@@ -171,13 +266,25 @@ Se `LLM_MODEL` não for definido, `benchmark_llm.py` procura `Qwen3-1.7B-Q4_K_M.
 
 ## Como reproduzir
 
-Teste da memória final sem LLM:
+Teste de 100 mil memórias:
 
 ```bash
 python benchmark_v3fast_100k.py
 ```
 
-Teste final com 100 mil memórias + LLM:
+Teste de 1 milhão de memórias:
+
+```bash
+python benchmark_v3fast_scale.py 1000000
+```
+
+Teste completo de 1 milhão de memórias + Qwen:
+
+```bash
+python teste_1m_llm.py
+```
+
+Teste final anterior com 100 mil memórias + LLM:
 
 ```bash
 python teste_final_ultracompact_llm.py
@@ -193,11 +300,15 @@ Mais detalhes em [`docs/REPRODUCAO.md`](docs/REPRODUCAO.md).
 
 ## Limitações importantes
 
-Os benchmarks de 10 mil e 100 mil memórias usam **dados sintéticos determinísticos**, com códigos e identificadores controlados. Isso é útil para medir escala, RAM, latência e capacidade de recuperar fatos sem ambiguidade, mas não deve ser interpretado como prova de desempenho semântico geral em conversas humanas.
+Este projeto é um **protótipo de pesquisa/engenharia**. Ainda não há garantias de estabilidade, compatibilidade, persistência segura, recuperação semântica geral ou desempenho em escala de produção.
 
-A memória atual é lexical/estatística; ela não usa embeddings neurais. Consultas semanticamente equivalentes que não compartilham termos suficientes ainda podem exigir outras formas de indexação ou normalização.
+Os benchmarks usam **dados sintéticos determinísticos**, com códigos e identificadores controlados. Isso é útil para medir escala, RAM, latência e capacidade de recuperar fatos sem ambiguidade, mas não deve ser interpretado como prova de desempenho semântico geral em conversas humanas.
 
-A implementação de chat reconstrói o índice quando uma nova memória é persistida. Para ingestão contínua em milhões de registros, a próxima etapa é persistir o índice completo e suportar atualizações incrementais.
+A memória atual é majoritariamente lexical/estatística; ela não usa embeddings neurais como mecanismo principal. Consultas semanticamente equivalentes que não compartilham termos suficientes ainda podem exigir outras formas de indexação ou normalização.
+
+A implementação de chat ainda pode reconstruir estruturas quando novas memórias são persistidas. Para ingestão contínua em milhões de registros, persistência incremental e atualização eficiente do índice continuam sendo etapas importantes.
+
+Os resultados de 1 milhão de memórias são **medidos**. Os números relativos a 1 bilhão de tokens são **projeções**, não resultados experimentais.
 
 ## Arquivos grandes
 
@@ -205,4 +316,6 @@ Modelos GGUF, docstores `.bin`, blobs de termos e datasets JSONL regeneráveis s
 
 ## Estado atual
 
-A versão recomendada para os experimentos é `DimensionalMemoryFinal`, baseada na implementação V3 Fast ultracompacta.
+A versão utilizada nos experimentos recentes é `DimensionalMemoryFinal`, baseada na implementação V3 Fast ultracompacta.
+
+O foco atual do protótipo é aumentar a escala sem transformar toda a memória externa em contexto do Transformer e, ao mesmo tempo, reduzir o custo da busca associativa em conjuntos muito grandes.
